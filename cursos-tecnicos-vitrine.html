@@ -1,22 +1,21 @@
-<!-- INÍCIO DO WIDGET UNH -->
 <div class="unh-wrapper" data-unh>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600;700;800&family=Montserrat:wght@700;800&display=swap">
 <style>
   .unh-wrapper{
-    --verde:#00532f; --verde-hover:#003d22; --escuro:#063c29;
-    --claro:#e7f7ed; --borda:#d8e6df; --texto:#17251e;
+    --verde:#063c29; --verde-hover:#042a1c; --escuro:#063c29;
+    --claro:#e7f7ed; --borda:#d8e6df; --texto:#111111;
     --texto-muted:#46534b; --bg:#f8fbf9; --neon:#00e676;
     --gutter:clamp(16px,4vw,32px); --container:1240px;
-    /* === FONTES PADRONIZADAS DO SITE === */
     --fonte-titulo:'Montserrat','Segoe UI',system-ui,Arial,sans-serif;
-    --fonte-texto:'Barlow','Segoe UI',system-ui,-apple-system,Arial,sans-serif;
+    --fonte-texto:'Poppins','Montserrat','Segoe UI',system-ui,Arial,sans-serif;
     font-family:var(--fonte-texto);
-    color:var(--texto); background:var(--bg); line-height:1.5;
+    color:var(--texto); -webkit-text-fill-color:var(--texto);
+    background:var(--bg); line-height:1.5;
     -webkit-text-size-adjust:100%; overflow-x:hidden;
   }
   .unh-wrapper *,.unh-wrapper *::before,.unh-wrapper *::after{box-sizing:border-box;}
   .unh-wrapper h1,.unh-wrapper h2,.unh-wrapper h3,.unh-wrapper h4,
   .unh-wrapper p{margin:0;}
-  /* === BLINDAGEM CONTRA O KIT DE TIPOGRAFIA DO ELEMENTOR === */
   .unh-wrapper h1,
   .unh-wrapper h2,
   .unh-wrapper h3,
@@ -25,10 +24,10 @@
     color:inherit;
     -webkit-text-fill-color:currentColor;
   }
-  .unh-wrapper a{text-decoration:none;color:inherit;}
+  .unh-wrapper a{text-decoration:none;color:inherit;-webkit-text-fill-color:currentColor;}
   .unh-wrapper ul{margin:0;padding:0;list-style:none;}
   .unh-wrapper [hidden]{display:none !important;}
-  .unh-wrapper :focus-visible{outline:3px solid var(--neon);outline-offset:3px;}
+  .unh-wrapper :focus-visible{outline:3px solid var(--verde);outline-offset:3px;}
   .unh-wrapper svg{width:18px;height:18px;display:block;flex-shrink:0;
     fill:none;stroke:currentColor;stroke-width:1.7;
     stroke-linecap:round;stroke-linejoin:round;}
@@ -36,7 +35,6 @@
     overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;}
   .unh-container{width:100%;max-width:var(--container);margin-inline:auto;
     padding-inline:var(--gutter);}
-  /* ---------- HERO ---------- */
   .unh-hero{position:relative;display:flex;align-items:center;
     min-height:clamp(420px,58vh,560px);
     padding:clamp(48px,8vw,88px) var(--gutter);
@@ -46,8 +44,10 @@
     background:linear-gradient(90deg,rgba(0,61,34,.95) 0%,rgba(0,61,34,.78) 45%,rgba(0,61,34,0) 100%);}
   .unh-hero__inner{position:relative;z-index:1;width:100%;
     max-width:var(--container);margin-inline:auto;}
-  .unh-hero__content{max-width:min(580px,100%);color:#fff;}
-  /* === H1 DO HERO: cor branca forçada (vence o Elementor) === */
+  .unh-hero__content{display:flex;flex-direction:column;align-items:flex-start;
+    max-width:min(580px,100%);color:#fff;-webkit-text-fill-color:#fff;}
+  .unh-logo{display:block;width:100%;max-width:180px;height:auto;
+    margin:0 0 24px 0;margin-right:auto;}
   .unh-wrapper .unh-hero .unh-hero__content h1{
     color:#fff;
     -webkit-text-fill-color:#fff;
@@ -58,16 +58,17 @@
     margin-bottom:clamp(14px,2vw,20px);
   }
   .unh-hero__content p{font-size:clamp(15px,1.6vw,20px);line-height:1.55;
-    margin-bottom:clamp(24px,3vw,34px);color:rgba(255,255,255,.9);max-width:46ch;}
+    margin-bottom:clamp(24px,3vw,34px);color:rgba(255,255,255,.9);
+    -webkit-text-fill-color:rgba(255,255,255,.9);max-width:46ch;}
   .unh-btn-hero{display:inline-flex;align-items:center;gap:10px;
-    background:var(--neon);color:var(--verde-hover);font-weight:800;
-    font-size:clamp(15px,1.4vw,16px);padding:16px 32px;border-radius:30px;
-    box-shadow:0 6px 20px rgba(0,230,118,.32);
+    background:var(--verde);color:#fff;-webkit-text-fill-color:#fff;
+    font-weight:800;font-size:clamp(15px,1.4vw,16px);padding:16px 32px;
+    border-radius:30px;box-shadow:0 6px 20px rgba(0,230,118,.32);
     transition:background-color .25s,transform .25s,box-shadow .25s;}
-  .unh-btn-hero:hover{background:#00ff84;transform:translateY(-2px);
+  .unh-btn-hero:hover{background:var(--verde-hover);
+    -webkit-text-fill-color:#fff;transform:translateY(-2px);
     box-shadow:0 10px 26px rgba(0,230,118,.42);}
   .unh-btn-hero:active{transform:translateY(0);}
-  /* ---------- BUSCA E FILTROS ---------- */
   .unh-filtros{position:relative;z-index:10;margin-top:-32px;
     padding-inline:var(--gutter);}
   .unh-filtros__card{display:grid;grid-template-columns:minmax(0,1fr) auto;
@@ -77,43 +78,52 @@
     box-shadow:0 12px 30px rgba(6,60,41,.09);}
   .unh-search{position:relative;min-width:0;}
   .unh-search__icon{position:absolute;left:15px;top:50%;
-    transform:translateY(-50%);color:#6b7a72;pointer-events:none;}
+    transform:translateY(-50%);color:#6b7a72;-webkit-text-fill-color:#6b7a72;pointer-events:none;}
   .unh-search__icon svg{width:20px;height:20px;fill:currentColor;stroke:none;}
   .unh-search input{width:100%;min-height:48px;padding:14px 18px 14px 46px;
-    font-size:16px;font-family:inherit;color:var(--texto);background:var(--bg);
+    font-size:16px;font-family:inherit;color:var(--texto);
+    -webkit-text-fill-color:var(--texto);background:var(--bg);
     border:1px solid var(--borda);border-radius:10px;outline:none;
     transition:border-color .2s,background-color .2s,box-shadow .2s;}
-  .unh-search input::placeholder{color:#6b7a72;}
+  .unh-search input::placeholder{color:#6b7a72;-webkit-text-fill-color:#6b7a72;}
   .unh-search input:focus{background:#fff;border-color:var(--verde);
     box-shadow:0 0 0 4px rgba(0,83,47,.12);}
   .unh-filtros__botoes{display:flex;flex-wrap:wrap;gap:10px;}
   .unh-filtro-btn{appearance:none;background:var(--bg);border:1px solid var(--borda);
-    color:var(--texto);padding:10px 20px;border-radius:30px;font-family:inherit;
+    color:var(--texto);-webkit-text-fill-color:var(--texto);
+    padding:10px 20px;border-radius:30px;font-family:inherit;
     font-size:14px;font-weight:600;min-height:42px;cursor:pointer;
     white-space:nowrap;transition:background-color .2s,color .2s,
     border-color .2s,transform .2s;}
-  .unh-filtro-btn:hover{border-color:var(--verde);color:var(--verde);}
+  .unh-filtro-btn:hover{border-color:var(--verde);color:var(--verde);
+    -webkit-text-fill-color:var(--verde);}
   .unh-filtro-btn[aria-pressed="true"]{background:var(--verde);
-    border-color:var(--verde);color:#fff;}
+    border-color:var(--verde);color:#fff;-webkit-text-fill-color:#fff;}
   .unh-filtro-btn:active{transform:scale(.97);}
-  /* ---------- CURSOS ---------- */
-  .unh-cursos{padding:clamp(32px,5vw,44px) var(--gutter) clamp(48px,7vw,72px);}
+  .unh-cursos{padding:clamp(40px,5vw,52px) var(--gutter) clamp(48px,7vw,72px);}
   .unh-topo{display:flex;flex-wrap:wrap;align-items:baseline;
     justify-content:space-between;gap:8px 16px;
     margin-bottom:clamp(20px,3vw,30px);}
   .unh-topo h2{font-size:clamp(26px,3.4vw,36px);line-height:1.15;
-    color:var(--escuro);font-weight:800;letter-spacing:-.02em;scroll-margin-top:24px;}
-  .unh-info{font-size:14px;font-weight:600;color:var(--texto-muted);}
+    color:var(--escuro);-webkit-text-fill-color:var(--escuro);
+    font-weight:800;letter-spacing:-.02em;scroll-margin-top:24px;}
+  .unh-wrapper .unh-filtro-btn{font-family:var(--fonte-texto);}
+  .unh-wrapper .unh-search input{font-family:var(--fonte-texto);}
+  .unh-wrapper .unh-card h3,
+  .unh-wrapper .unh-dif__item h4,
+  .unh-wrapper .unh-passo__conteudo h4{font-family:var(--fonte-titulo);}
+  .unh-info{font-size:14px;font-weight:600;color:var(--texto-muted);
+    -webkit-text-fill-color:var(--texto-muted);}
   .unh-grid{display:grid;
     grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));
     gap:clamp(16px,2vw,24px);}
   .unh-card{display:flex;flex-direction:column;
     padding:clamp(18px,2.2vw,24px);background:#fff;border:1px solid var(--borda);
+    border-top:4px solid var(--neon);
     border-radius:14px;overflow:hidden;box-shadow:0 3px 10px rgba(6,60,41,.05);
-    transition:transform .25s,box-shadow .25s,border-color .25s;}
+    transition:transform .25s,box-shadow .3s,border-color .3s;}
   .unh-card:hover{transform:translateY(-5px);
-    box-shadow:0 14px 28px rgba(6,60,41,.12);border-color:#bfdccd;}
-  /* ---------- IMAGEM DO CARD ---------- */
+    box-shadow:0 18px 36px rgba(6,60,41,.18);border-color:var(--neon);}
   .unh-card__media{
     margin:calc(clamp(18px,2.2vw,24px) * -1);
     margin-bottom:16px;
@@ -130,59 +140,71 @@
   }
   .unh-card__topo{display:flex;align-items:flex-start;gap:12px;margin-bottom:16px;}
   .unh-icone{display:grid;place-items:center;width:48px;height:48px;
-    flex-shrink:0;border-radius:12px;background:var(--claro);color:var(--verde);}
+    flex-shrink:0;border-radius:12px;background:var(--escuro);color:var(--neon);
+    -webkit-text-fill-color:var(--neon);}
   .unh-icone svg{width:26px;height:26px;}
   .unh-card h3{font-size:clamp(16px,1.3vw,18px);line-height:1.28;
-    font-weight:700;color:#14231b;overflow-wrap:break-word;}
+    font-weight:700;color:#14231b;-webkit-text-fill-color:#14231b;
+    overflow-wrap:break-word;}
   .unh-descricao{flex:1;font-size:14px;line-height:1.6;
-    color:var(--texto-muted);margin-bottom:18px;
+    color:var(--texto-muted);-webkit-text-fill-color:var(--texto-muted);
+    margin-bottom:18px;
     display:-webkit-box;display:box;-webkit-box-orient:vertical;box-orient:vertical;
     -webkit-line-clamp:3;line-clamp:3;overflow:hidden;}
   .unh-meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px;}
   .unh-tag{display:inline-flex;align-items:center;gap:6px;max-width:100%;
     padding:6px 9px;border-radius:6px;background:#eff4f0;color:#33483a;
+    -webkit-text-fill-color:#33483a;
     font-size:12px;line-height:1.3;overflow-wrap:anywhere;}
   .unh-tag svg{width:14px;height:14px;color:var(--verde);
     align-self:flex-start;margin-top:1px;}
   .unh-btn{display:flex;align-items:center;justify-content:center;gap:8px;
     margin-top:auto;min-height:44px;padding:10px 16px;
-    border:1px solid var(--verde);border-radius:10px;background:#f5fcf7;
-    color:var(--verde);font-size:14px;font-weight:700;
-    transition:background-color .2s,color .2s;}
+    border:1px solid var(--verde);border-radius:10px;background:var(--verde);
+    color:#fff;-webkit-text-fill-color:#fff;
+    font-size:14px;font-weight:700;
+    transition:background-color .2s,color .2s,-webkit-text-fill-color .2s;}
   .unh-btn svg{transition:transform .2s;}
-  .unh-btn:hover{background:var(--verde);color:#fff;}
+  .unh-btn:hover{background:var(--verde-hover);color:#fff;-webkit-text-fill-color:#fff;}
   .unh-btn:hover svg{transform:translateX(3px);}
   .unh-vazio{grid-column:1/-1;padding:clamp(28px,5vw,48px) 16px;
-    text-align:center;font-size:17px;color:var(--texto-muted);}
-  /* ---------- DIFERENCIAIS ---------- */
+    text-align:center;font-size:17px;color:var(--texto-muted);
+    -webkit-text-fill-color:var(--texto-muted);}
   .unh-diferenciais{padding:clamp(40px,6vw,64px) var(--gutter);}
   .unh-dif__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
     gap:clamp(22px,3vw,30px);width:100%;max-width:var(--container);
     margin-inline:auto;align-items:start;}
   .unh-dif__titulo{grid-column:1/-1;font-size:clamp(22px,3vw,32px);
-    line-height:1.2;font-weight:800;color:var(--escuro);letter-spacing:-.01em;}
+    line-height:1.2;font-weight:800;color:var(--escuro);
+    -webkit-text-fill-color:var(--escuro);letter-spacing:-.01em;}
   .unh-dif__item svg{width:32px;height:32px;color:var(--verde);
+    -webkit-text-fill-color:var(--verde);
     margin-bottom:12px;stroke-width:1.5;}
-  .unh-dif__item h4{font-size:16px;font-weight:700;margin-bottom:6px;}
-  .unh-dif__item p{font-size:13px;line-height:1.5;color:var(--texto-muted);}
-  /* ---------- PASSOS ---------- */
-  .unh-passos{padding:clamp(40px,6vw,64px) var(--gutter);background:#fff;}
+  .unh-dif__item h4{font-size:16px;font-weight:700;margin-bottom:6px;
+    color:var(--escuro);-webkit-text-fill-color:var(--escuro);}
+  .unh-dif__item p{font-size:13px;line-height:1.5;color:var(--texto-muted);
+    -webkit-text-fill-color:var(--texto-muted);}
+  .unh-passos{padding:clamp(40px,6vw,64px) var(--gutter);background:var(--escuro);}
   .unh-passos__topo{text-align:center;margin-bottom:clamp(26px,4vw,40px);}
   .unh-passos__topo h2{font-size:clamp(26px,3.4vw,36px);font-weight:800;
-    color:var(--escuro);margin-bottom:8px;}
-  .unh-passos__topo p{font-size:16px;color:var(--texto-muted);}
+    color:#fff;-webkit-text-fill-color:#fff;margin-bottom:8px;}
+  .unh-passos__topo p{font-size:16px;color:rgba(255,255,255,.82);
+    -webkit-text-fill-color:rgba(255,255,255,.82);}
   .unh-passos__grid{display:grid;grid-template-columns:1fr;gap:14px;
     width:100%;max-width:1100px;margin-inline:auto;}
   .unh-passo{display:flex;gap:14px;padding:clamp(18px,2.2vw,24px);
-    background:var(--bg);border:1px solid var(--borda);border-radius:12px;}
+    background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:12px;}
   .unh-passo__num{display:grid;place-items:center;width:32px;height:32px;
-    flex-shrink:0;border-radius:50%;background:var(--verde);color:#fff;
-    font-size:15px;font-weight:700;}
-  .unh-passo__conteudo h4{font-size:16px;font-weight:700;margin-bottom:6px;}
-  .unh-passo__conteudo p{font-size:13px;line-height:1.5;color:var(--texto-muted);}
-  .unh-passo__seta{display:none;align-items:center;color:var(--verde);opacity:.45;}
+    flex-shrink:0;border-radius:50%;background:var(--neon);color:#fff;
+    -webkit-text-fill-color:#fff;font-size:15px;font-weight:700;
+    text-shadow:0 1px 2px rgba(0,0,0,.55);}
+  .unh-passo__conteudo h4{font-size:16px;font-weight:700;margin-bottom:6px;
+    color:#fff;-webkit-text-fill-color:#fff;}
+  .unh-passo__conteudo p{font-size:13px;line-height:1.5;color:rgba(255,255,255,.75);
+    -webkit-text-fill-color:rgba(255,255,255,.75);}
+  .unh-passo__seta{display:none;align-items:center;color:var(--neon);
+    -webkit-text-fill-color:var(--neon);opacity:.6;}
   .unh-passo__seta svg{width:22px;height:22px;stroke-width:2.4;}
-  /* ---------- ANIMAÇÃO (só quando o JS ativa a classe) ---------- */
   .unh-wrapper.unh-anim [data-reveal]{
     opacity:0;transform:translateY(16px);
     transition:opacity .5s ease,transform .5s ease;}
@@ -191,15 +213,15 @@
   .unh-wrapper.unh-anim .unh-card{
     animation:unhCardIn .45s ease backwards;
     animation-delay:calc(var(--d,0) * 45ms);}
-  .unh-wrapper.unh-anim .unh-hero__content > *{
+  .unh-wrapper.unh-anim .unh-hero__content > *:not(.unh-logo){
     animation:unhFadeUp .6s ease backwards;}
-  .unh-wrapper.unh-anim .unh-hero__content > *:nth-child(2){animation-delay:.1s;}
-  .unh-wrapper.unh-anim .unh-hero__content > *:nth-child(3){animation-delay:.2s;}
+  .unh-wrapper.unh-anim .unh-hero__content > *:nth-child(2){animation-delay:.08s;}
+  .unh-wrapper.unh-anim .unh-hero__content > *:nth-child(3){animation-delay:.16s;}
+  .unh-wrapper.unh-anim .unh-hero__content > *:nth-child(4){animation-delay:.24s;}
   @keyframes unhCardIn{from{opacity:0;transform:translateY(14px);}
     to{opacity:1;transform:translateY(0);}}
   @keyframes unhFadeUp{from{opacity:0;transform:translateY(18px);}
     to{opacity:1;transform:translateY(0);}}
-  /* ---------- BREAKPOINTS ---------- */
   @media (max-width:900px){
     .unh-filtros__card{grid-template-columns:1fr;}
     .unh-filtros__botoes{flex-wrap:nowrap;overflow-x:auto;
@@ -210,10 +232,26 @@
     .unh-hero{min-height:0;background-position:center;text-align:center;}
     .unh-hero::before{background:linear-gradient(180deg,
       rgba(0,61,34,.88) 0%,rgba(0,61,34,.95) 100%);}
-    .unh-hero__content{margin-inline:auto;}
+    .unh-hero__content{margin-inline:auto;align-items:center;text-align:center;}
     .unh-hero__content p{margin-inline:auto;}
     .unh-btn-hero{width:100%;justify-content:center;}
+    .unh-logo{max-width:140px;margin:0 auto 18px;}
     .unh-topo{flex-direction:column;align-items:flex-start;gap:4px;}
+  }
+  @media (max-width:640px){
+    .unh-grid{grid-template-columns:1fr;gap:16px;}
+    .unh-card{padding:18px;border-radius:12px;}
+    .unh-card__media{margin:calc(18px * -1);margin-bottom:14px;}
+    .unh-card__topo{gap:10px;margin-bottom:12px;}
+    .unh-icone{width:40px;height:40px;border-radius:10px;}
+    .unh-icone svg{width:20px;height:20px;}
+    .unh-card h3{font-size:15px;line-height:1.3;}
+    .unh-descricao{font-size:13px;line-height:1.5;margin-bottom:14px;
+      -webkit-line-clamp:2;line-clamp:2;}
+    .unh-meta{gap:6px;margin-bottom:14px;}
+    .unh-btn{min-height:42px;padding:10px 14px;font-size:13px;border-radius:8px;
+      background:var(--verde);color:#fff;-webkit-text-fill-color:#fff;}
+    .unh-btn:hover{background:var(--verde-hover);color:#fff;-webkit-text-fill-color:#fff;}
   }
   @media (max-width:560px){
     .unh-filtros{margin-top:-20px;}
@@ -221,35 +259,10 @@
     .unh-dif__item{display:flex;flex-direction:column;align-items:center;}
     .unh-dif__titulo{text-align:center;}
   }
-  /* ---------- GRID 2 COLUNAS NO MOBILE ---------- */
-  @media (max-width:640px){
-    .unh-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
-    .unh-card{padding:12px;border-radius:12px;}
-    .unh-card__topo{gap:8px;margin-bottom:10px;}
-    .unh-icone{width:34px;height:34px;border-radius:9px;}
-    .unh-icone svg{width:18px;height:18px;}
-    .unh-card h3{font-size:13px;line-height:1.3;}
-    .unh-descricao{font-size:11.5px;line-height:1.45;margin-bottom:12px;
-      display:-webkit-box;display:box;-webkit-box-orient:vertical;box-orient:vertical;
-      -webkit-line-clamp:2;line-clamp:2;
-      overflow:hidden;}
-    .unh-meta{gap:4px;margin-bottom:12px;}
-    .unh-tag{font-size:10px;padding:4px 6px;gap:4px;}
-    .unh-tag svg{width:11px;height:11px;}
-    .unh-btn{min-height:38px;padding:8px 10px;font-size:12px;border-radius:8px;}
-    .unh-btn svg{width:14px;height:14px;}
-    .unh-card__media{margin:calc(12px * -1);margin-bottom:12px;}
-    .unh-card__media img{aspect-ratio:16 / 9;}
-    .unh-meta li:nth-child(2){display:none;}
-  }
-  @media (max-width:379px){
-    .unh-grid{grid-template-columns:1fr;}
-  }
   @media (min-width:1024px){
     .unh-dif__grid{grid-template-columns:1.15fr repeat(4,minmax(0,1fr));}
     .unh-dif__titulo{grid-column:auto;}
-    .unh-passos__grid{grid-template-columns:1fr auto 1fr auto 1fr;
-      gap:20px;}
+    .unh-passos__grid{grid-template-columns:1fr auto 1fr auto 1fr;gap:20px;}
     .unh-passo__seta{display:flex;}
   }
   @media (prefers-reduced-motion:reduce){
@@ -262,10 +275,10 @@
     .unh-card:hover,.unh-btn-hero:hover{transform:none !important;}
   }
 </style>
-<!-- 1. HERO -->
 <section class="unh-hero">
   <div class="unh-hero__inner">
     <div class="unh-hero__content">
+      <img src="https://unihorizontes.br/wp-content/uploads/2026-12-03T15-44-46-413Z_Original_user_intent_Tool_generated_image_directi.png" alt="Logo Unihorizontes" class="unh-logo">
       <h1>Cursos Técnicos para impulsionar seu futuro</h1>
       <p>Formação de qualidade, com foco na prática e na sua inserção no mercado de trabalho.</p>
       <a href="#unh-cursos-titulo" class="unh-btn-hero" data-scroll-to="#unh-cursos-titulo">
@@ -275,7 +288,6 @@
     </div>
   </div>
 </section>
-<!-- 2. BUSCA E FILTROS -->
 <section class="unh-filtros" aria-label="Busca e filtros de cursos">
   <div class="unh-filtros__card">
     <div class="unh-search">
@@ -294,7 +306,6 @@
     </div>
   </div>
 </section>
-<!-- 3. CURSOS -->
 <section class="unh-cursos" aria-labelledby="unh-cursos-titulo">
   <div class="unh-container">
     <div class="unh-topo">
@@ -306,7 +317,6 @@
     <noscript>Ative o JavaScript para visualizar os cursos.</noscript>
   </div>
 </section>
-<!-- 4. DIFERENCIAIS -->
 <section class="unh-diferenciais" aria-labelledby="unh-dif-titulo">
   <div class="unh-dif__grid">
     <h2 class="unh-dif__titulo" id="unh-dif-titulo" data-reveal>Por que escolher a Unihorizontes?</h2>
@@ -332,7 +342,6 @@
     </div>
   </div>
 </section>
-<!-- 5. COMO SE INSCREVER -->
 <section class="unh-passos" aria-labelledby="unh-passos-titulo">
   <div class="unh-container">
     <div class="unh-passos__topo" data-reveal>
@@ -370,23 +379,6 @@
     </div>
   </div>
 </section>
-<!--
-  ══════════════════════════════════════════════════════════════════
-  DADOS DOS CURSOS — edite somente este bloco para incluir/alterar.
-  O campo "url" é a página do curso no site. Duas formas de preencher:
-  1) URL completa (recomendado, é o que já está no curso de Farmácia):
-     "url": "https://unihorizontes.br/curso-tecnico-em-farmacia/"
-  2) Deixar vazio ("url": "") — o JS monta a rota pelo padrão do site:
-     https://unihorizontes.br/curso-<slug>/
-     Ex.: slug "tecnico-em-financas" -> /curso-tecnico-em-financas/
-  O campo "image" (OPCIONAL) é a imagem exibida no topo do card.
-  Aceita URL absoluta (http:// ou https://). Deixe "" (vazio) quando o
-  curso ainda não tiver imagem — nesse caso nada é renderizado.
-  Para um curso novo: copie um bloco inteiro, troque id, nome, slug,
-  categoria, descricao, modalidade, turno, duracao, icone, image e a url.
-  Ícones disponíveis: saude | codigo | maleta | computador
-  ══════════════════════════════════════════════════════════════════
--->
 <script type="application/json" data-dados>
 [
   {
@@ -406,7 +398,7 @@
     "id": 2,
     "nome": "Técnico em Desenvolvimento de Sistemas",
     "slug": "tecnico-em-desenvolvimento-de-sistemas",
-    "url": "",
+    "url": "https://unihorizontes.br/curso-tecnico-em-desenvolvimento-de-sistemas/",
     "categoria": "tecnologia",
     "descricao": "Projetar, codificar, testar e manter softwares, aplicativos e sistemas para web, desktop e mobile. A formação desenvolve raciocínio lógico, modelagem de bancos de dados, algoritmos e linguagens modernas.",
     "modalidade": "Presencial",
@@ -419,7 +411,7 @@
     "id": 3,
     "nome": "Técnico em Finanças",
     "slug": "tecnico-em-financas",
-    "url": "",
+    "url": "https://unihorizontes.br/curso-tecnico-em-financas/",
     "categoria": "gestao",
     "descricao": "Gerenciar, planejar e executar operações financeiras: rotinas administrativas e contábeis, orçamentos, fluxo de caixa, contas a pagar e a receber e apoio ao planejamento tributário.",
     "modalidade": "Presencial",
@@ -432,7 +424,7 @@
     "id": 4,
     "nome": "Técnico em Serviços Jurídicos",
     "slug": "tecnico-em-servicos-juridicos",
-    "url": "",
+    "url": "https://unihorizontes.br/curso-tecnico-em-servicos-juridicos/",
     "categoria": "juridico",
     "descricao": "Prestar suporte administrativo e documental na área do direito: elaborar, organizar e arquivar documentos e petições simples, acompanhar prazos e processos.",
     "modalidade": "Presencial",
@@ -445,7 +437,7 @@
     "id": 5,
     "nome": "Técnico em Vigilância em Saúde",
     "slug": "tecnico-em-vigilancia-em-saude",
-    "url": "",
+    "url": "https://unihorizontes.br/curso-tecnico-em-vigilancia-em-saude/",
     "categoria": "saude",
     "descricao": "Atuar no planejamento, na promoção, na prevenção e no controle de riscos e agravos à saúde. Coletar e analisar dados epidemiológicos e fiscalizar condições sanitárias.",
     "modalidade": "Presencial",
@@ -459,8 +451,6 @@
 <script>
 (function () {
   'use strict';
-  /* Prefixo usado quando o curso ainda não tem "url" preenchida.
-     slug "tecnico-em-financas" -> https://unihorizontes.br/curso-tecnico-em-financas/ */
   var BASE_URL = 'https://unihorizontes.br/curso-';
   var paths = {
     computador:'<rect x="3" y="3" width="18" height="13" rx="2"/><path d="M12 16v4M7 21h10"/>',
@@ -489,27 +479,47 @@
       return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
     });
   }
-  /* Resolve o destino do card: usa o "url" do JSON quando existir;
-     caso contrário monta a rota pelo slug. */
   function rotaDoCurso(curso) {
     var url = String(curso.url || '').trim();
     if (url) return url;
     return BASE_URL + encodeURIComponent(curso.slug) + '/';
   }
-  /* Valida a imagem do curso: só aceita URL absoluta http(s).
-     Retorna '' quando vazia/ausente/inválida — nada é renderizado. */
   function imagemDoCurso(curso) {
     var url = String(curso.image || '').trim();
     if (!url) return '';
     if (!/^https?:\/\//i.test(url)) return '';
     return url;
   }
+  function injetarJsonLd(cursos) {
+    if (!document.head) return;
+    var antigo = document.getElementById('unh-jsonld-cursos');
+    if (antigo) antigo.parentNode.removeChild(antigo);
+    var script = document.createElement('script');
+    script.type = 'application/ld+json';
+    script.id = 'unh-jsonld-cursos';
+    script.textContent = JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'ItemList',
+      'name': 'Cursos Técnicos Unihorizontes',
+      'itemListElement': cursos.map(function (curso, i) {
+        var item = {
+          '@type': 'ListItem',
+          'position': i + 1,
+          'name': curso.nome,
+          'url': rotaDoCurso(curso)
+        };
+        var img = imagemDoCurso(curso);
+        if (img) item.image = img;
+        return item;
+      })
+    });
+    document.head.appendChild(script);
+  }
   function iniciar(root) {
     if (root.getAttribute('data-unh-init') === '1') return;
     root.setAttribute('data-unh-init', '1');
     var reduzir = window.matchMedia &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    /* --- ANIMAÇÃO SIMPLES: só liga se o JS rodou --- */
     if (!reduzir) root.classList.add('unh-anim');
     var reveal = root.querySelectorAll('[data-reveal]');
     function mostrar(el) { el.classList.add('unh-visible'); }
@@ -526,7 +536,6 @@
       }, { threshold: 0.12, rootMargin: '0px 0px -5% 0px' });
       Array.prototype.forEach.call(reveal, function (el) { obs.observe(el); });
     }
-    /* --- Scroll suave do CTA --- */
     var cta = root.querySelector('[data-scroll-to]');
     if (cta) {
       cta.addEventListener('click', function (ev) {
@@ -545,7 +554,6 @@
         }
       });
     }
-    /* --- Lista de cursos --- */
     var dadosEl = root.querySelector('[data-dados]');
     if (!dadosEl) return;
     var grid = root.querySelector('[data-lista]');
@@ -557,6 +565,7 @@
       c._busca = normalizar(c.nome + ' ' + c.categoria);
       return c;
     });
+    injetarJsonLd(cursos);
     function renderizar(lista) {
       grid.innerHTML = '';
       vazio.hidden = lista.length !== 0;
@@ -598,7 +607,6 @@
     }
     var categoria = 'todos';
     var termo = '';
-    
     function filtrar() {
       renderizar(cursos.filter(function (c) {
         var okCat = categoria === 'todos' || c.categoria === categoria;
@@ -647,9 +655,7 @@
   } else {
     boot();
   }
-  /* rede de segurança para builders que injetam o widget depois */
   window.addEventListener('load', boot);
 })();
 </script>
 </div>
-<!-- FIM DO WIDGET UNH -->
