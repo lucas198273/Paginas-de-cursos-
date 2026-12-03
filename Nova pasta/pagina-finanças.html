@@ -1,0 +1,1013 @@
+<!-- ════════════════════════════════════════════════════════════
+     PÁGINA PADRÃO DE CURSO — UNIHORIZONTES
+     Curso: Técnico em Finanças
+     Identidade da PÁGINA: verde institucional (igual em todos os cursos)
+     Identidade da ARTE: verde institucional + detalhe bordô/dourado
+     Fontes: Montserrat (títulos) + Barlow (texto)
+     Banner: arte 16:9 de largura total
+     CTA: https://lp.unihorizontes.br/trilhas-de-futuro/
+     ════════════════════════════════════════════════════════════ -->
+<div class="curso-pagina" data-curso>
+<style>
+  /* ══════ BASE ══════ */
+  .curso-pagina{
+    /* --- verde institucional (fixo em TODOS os cursos) --- */
+    --verde:#21da62;
+    --verde-esc:#12b850;
+    --verde-suave:#e9fbf0;
+    /* --- neutros --- */
+    --navy:#0a2540;
+    --texto:#3f4b57;
+    --borda:#e2e8f0;
+    --suave:#f4f7f6;
+    --raio:16px;
+    --raio-sm:10px;
+    --espaco:clamp(22px,3.2vw,44px);
+    --pad:clamp(16px,3vw,24px);
+    /* --- fontes padronizadas do site --- */
+    --fonte-titulo:'Montserrat','Segoe UI',system-ui,Arial,sans-serif;
+    --fonte-texto:'Barlow','Segoe UI',system-ui,-apple-system,Arial,sans-serif;
+
+    max-width:1200px;
+    margin:0 auto;
+    padding:var(--pad);
+    background:#fff;
+    color:var(--texto);
+    font-family:var(--fonte-texto);
+    font-size:1rem;
+    line-height:1.65;
+    overflow-wrap:break-word;
+    -webkit-text-size-adjust:100%;
+  }
+  .curso-pagina *,
+  .curso-pagina *::before,
+  .curso-pagina *::after{box-sizing:border-box;}
+  .curso-pagina h1,
+  .curso-pagina h2,
+  .curso-pagina h3,
+  .curso-pagina h4{
+    margin:0;
+    font-family:var(--fonte-titulo);
+    color:var(--navy);
+    font-weight:700;
+    line-height:1.22;
+    letter-spacing:-.01em;
+  }
+  .curso-pagina p{margin:0 0 1.05em;}
+  .curso-pagina p:last-child{margin-bottom:0;}
+  .curso-pagina a{color:inherit;text-decoration:none;}
+  .curso-pagina :focus-visible{outline:3px solid var(--verde);outline-offset:3px;border-radius:6px;}
+
+  /* ══════ 0. BOTÃO PADRÃO DE MATRÍCULA ══════ */
+  .btn-matricula{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    min-height:54px;
+    padding:16px 34px;
+    border:0;
+    border-radius:999px;
+    background:var(--verde);
+    color:#06301b;
+    font-family:var(--fonte-titulo);
+    font-size:1rem;
+    font-weight:800;
+    letter-spacing:.01em;
+    text-align:center;
+    cursor:pointer;
+    box-shadow:0 10px 26px rgba(18,184,80,.32);
+    transition:background-color .22s,transform .22s,box-shadow .22s;
+  }
+  .btn-matricula svg{
+    width:18px;height:18px;flex-shrink:0;
+    fill:none;stroke:currentColor;
+    stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;
+    transition:transform .22s;
+  }
+  .btn-matricula:hover{
+    background:var(--verde-esc);
+    color:#fff;
+    transform:translateY(-2px);
+    box-shadow:0 14px 32px rgba(18,184,80,.42);
+  }
+  .btn-matricula:hover svg{transform:translateX(4px);}
+  .btn-matricula:active{transform:translateY(0);}
+  .btn-matricula--full{width:100%;padding:16px 20px;min-height:52px;}
+
+  /* ══════ 1. BANNER — ARTE 16:9 DE LARGURA TOTAL ══════ */
+  .curso-hero{
+    margin:0 0 clamp(14px,2vw,20px);
+    border:1px solid var(--borda);
+    border-radius:var(--raio);
+    background:#fff;
+    overflow:hidden;
+    box-shadow:0 14px 40px rgba(10,37,64,.08);
+  }
+  .curso-hero__figura{
+    display:block;
+    margin:0;
+    padding:0;
+    background:none;
+    border-bottom:1px solid var(--borda);
+    line-height:0;
+  }
+  .curso-hero__figura img{
+    display:block;
+    width:100%;
+    height:auto;
+    aspect-ratio:16 / 9;
+    object-fit:cover;
+    object-position:center;
+  }
+  .curso-hero__conteudo{padding:clamp(20px,3.2vw,36px);}
+  .curso-hero__badge{
+    display:inline-block;
+    margin-bottom:14px;
+    padding:6px 14px;
+    border:1px solid rgba(18,184,80,.28);
+    border-radius:999px;
+    background:var(--verde-suave);
+    color:#0b7a39;
+    font-family:var(--fonte-titulo);
+    font-size:.76rem;
+    font-weight:700;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+  }
+  .curso-hero__titulo{
+    font-size:clamp(1.6rem,4vw,2.4rem);
+    margin-bottom:10px;
+  }
+  .curso-hero__subtitulo{
+    margin-bottom:14px;
+    color:#0b7a39;
+    font-family:var(--fonte-titulo);
+    font-size:clamp(.82rem,1.4vw,.92rem);
+    font-weight:700;
+    letter-spacing:.04em;
+    text-transform:uppercase;
+  }
+  .curso-hero__resumo{max-width:64ch;font-size:clamp(.98rem,1.5vw,1.08rem);}
+  .curso-hero__meta{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin:20px 0 0;
+    padding:0;
+    list-style:none;
+  }
+  .curso-hero__meta li{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:7px 14px;
+    border:1px solid var(--borda);
+    border-radius:999px;
+    background:#fff;
+    color:var(--navy);
+    font-size:.85rem;
+    font-weight:600;
+  }
+  .curso-hero__meta li::before{
+    content:"";
+    width:7px;height:7px;
+    border-radius:50%;
+    background:var(--verde-esc);
+    flex-shrink:0;
+  }
+
+  /* ══════ 1b. CTA ABAIXO DO BANNER ══════ */
+  .curso-cta{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px 24px;
+    margin:0 0 var(--espaco);
+    padding:clamp(18px,2.6vw,26px) clamp(18px,2.8vw,30px);
+    border:1px solid #bfe8cf;
+    border-left:5px solid var(--verde);
+    border-radius:0 var(--raio) var(--raio) 0;
+    background:linear-gradient(120deg,#f4faf6 0%,#e9fbf0 100%);
+  }
+  .curso-cta__texto{min-width:0;flex:1 1 320px;}
+  .curso-cta__titulo{
+    font-size:clamp(1.06rem,2vw,1.22rem);
+    margin-bottom:5px;
+    color:var(--navy);
+  }
+  .curso-cta__sub{margin:0;color:#4c5b67;font-size:.9rem;line-height:1.5;}
+  .curso-cta__acao{flex:0 1 auto;min-width:0;}
+  .curso-cta__nota{
+    margin:8px 0 0;
+    color:#6b7883;
+    font-size:.76rem;
+    text-align:center;
+  }
+
+  /* ══════ 2. CORPO ══════ */
+  .curso-corpo{
+    display:grid;
+    grid-template-columns:minmax(0,1fr) 320px;
+    gap:var(--espaco);
+    align-items:start;
+  }
+  .curso-conteudo{min-width:0;}
+  .curso-bloco + .curso-bloco{margin-top:var(--espaco);}
+  .curso-conteudo h2{
+    font-size:clamp(1.32rem,2.6vw,1.62rem);
+    margin-bottom:18px;
+    padding-left:16px;
+    border-left:5px solid var(--verde);
+  }
+  .curso-conteudo p{font-size:1.01rem;text-wrap:pretty;}
+  .curso-conteudo strong{color:var(--navy);}
+
+  /* ══════ 3. BENEFÍCIOS ══════ */
+  .beneficios{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));
+    gap:14px;
+  }
+  .beneficio{
+    padding:20px;
+    border:1px solid var(--borda);
+    border-radius:14px;
+    background:#fff;
+    transition:border-color .2s,box-shadow .2s,transform .2s;
+  }
+  .beneficio:hover{
+    border-color:#bfe8cf;
+    box-shadow:0 10px 24px rgba(10,37,64,.08);
+    transform:translateY(-3px);
+  }
+  .beneficio__icone{
+    display:grid;
+    place-items:center;
+    width:40px;height:40px;
+    margin-bottom:14px;
+    border-radius:11px;
+    background:var(--verde-suave);
+    color:#0b7a39;
+  }
+  .beneficio__icone svg{
+    width:21px;height:21px;
+    fill:none;stroke:currentColor;
+    stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;
+  }
+  .beneficio h3{font-size:1rem;margin-bottom:8px;}
+  .beneficio p{margin:0;font-size:.9rem;line-height:1.55;color:#5a6874;}
+
+  /* ══════ 4. ETAPAS ══════ */
+  .etapas{display:grid;gap:14px;}
+  .etapa{
+    display:grid;
+    grid-template-columns:auto minmax(0,1fr);
+    gap:16px;
+    padding:20px;
+    border:1px solid var(--borda);
+    border-left:4px solid var(--verde);
+    border-radius:0 14px 14px 0;
+    background:#fbfdfc;
+  }
+  .etapa__num{
+    display:grid;
+    place-items:center;
+    width:38px;height:38px;
+    border-radius:50%;
+    background:var(--navy);
+    color:#fff;
+    font-family:var(--fonte-titulo);
+    font-size:.9rem;
+    font-weight:800;
+  }
+  .etapa h3{font-size:1.02rem;margin-bottom:8px;}
+  .etapa p{margin:0 0 10px;font-size:.93rem;line-height:1.6;}
+  .etapa__saida{
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    padding:5px 11px;
+    border-radius:999px;
+    background:var(--verde-suave);
+    color:#0b7a39;
+    font-size:.75rem;
+    font-weight:700;
+  }
+
+  /* ══════ 5. ATUAÇÃO ══════ */
+  .atuacao{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));
+    gap:10px;
+    margin:0;
+    padding:0;
+    list-style:none;
+  }
+  .atuacao li{
+    display:flex;
+    align-items:flex-start;
+    gap:10px;
+    padding:14px 16px;
+    border:1px solid var(--borda);
+    border-radius:10px;
+    background:#fff;
+    font-size:.9rem;
+    line-height:1.5;
+  }
+  .atuacao li::before{
+    content:"";
+    flex-shrink:0;
+    width:7px;height:7px;
+    margin-top:.5em;
+    border-radius:50%;
+    background:var(--verde-esc);
+  }
+
+  /* ══════ 6. MATRIZ (acordeão) ══════ */
+  .modulo{
+    margin-bottom:10px;
+    border:1px solid var(--borda);
+    border-radius:var(--raio-sm);
+    background:#fff;
+    transition:border-color .2s,background-color .2s;
+  }
+  .modulo:last-child{margin-bottom:0;}
+  .modulo[open]{border-color:#bfe8cf;background:#fbfefc;}
+  .modulo summary{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:10px;
+    padding:14px;
+    cursor:pointer;
+    list-style:none;
+  }
+  .modulo summary::-webkit-details-marker{display:none;}
+  .modulo summary:hover{background:#f7fbf9;}
+  .modulo__badge{
+    padding:5px 12px;
+    border-radius:999px;
+    background:var(--verde-suave);
+    color:#0b7a39;
+    font-family:var(--fonte-titulo);
+    font-size:.72rem;
+    font-weight:800;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    white-space:nowrap;
+  }
+  .modulo__hab{
+    color:var(--navy);
+    font-family:var(--fonte-titulo);
+    font-size:.9rem;
+    font-weight:600;
+  }
+  .modulo__ch{
+    margin-left:auto;
+    color:#5a6874;
+    font-size:.78rem;
+    font-weight:700;
+    white-space:nowrap;
+  }
+  .modulo__corpo{padding:0 14px 14px;}
+  .tabela-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+  .tabela{
+    width:100%;
+    min-width:400px;
+    border-collapse:collapse;
+    font-size:.9rem;
+  }
+  .tabela th,
+  .tabela td{
+    padding:9px 10px;
+    border-bottom:1px solid var(--borda);
+    text-align:left;
+    vertical-align:top;
+  }
+  .tabela thead th{
+    background:var(--suave);
+    color:var(--navy);
+    font-family:var(--fonte-titulo);
+    font-size:.74rem;
+    font-weight:700;
+    letter-spacing:.04em;
+    text-transform:uppercase;
+  }
+  .tabela th:not(:first-child),
+  .tabela td:not(:first-child){
+    width:84px;
+    text-align:center;
+    white-space:nowrap;
+  }
+  .tabela tbody tr:last-child td{border-bottom:0;}
+  .tabela tfoot td{
+    border-top:2px solid var(--verde);
+    border-bottom:0;
+    color:var(--navy);
+    font-weight:700;
+  }
+
+  /* ══════ 7. HABILITAÇÕES ══════ */
+  .hab-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));
+    gap:12px;
+  }
+  .hab-card{
+    padding:16px;
+    border:1px solid var(--borda);
+    border-radius:12px;
+    background:var(--suave);
+  }
+  .hab-card__mod{
+    display:block;
+    margin-bottom:6px;
+    color:#0b7a39;
+    font-family:var(--fonte-titulo);
+    font-size:.72rem;
+    font-weight:800;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+  }
+  .hab-card h4{font-size:.98rem;margin-bottom:6px;}
+  .hab-card p{margin:0;font-size:.82rem;color:#5a6874;}
+  .curso-total{
+    margin-top:16px;
+    padding:18px;
+    border-left:4px solid var(--verde);
+    border-radius:0 10px 10px 0;
+    background:var(--suave);
+    color:var(--navy);
+    font-size:.95rem;
+    font-weight:600;
+  }
+
+  /* ══════ 8. SIDEBAR ══════ */
+  .curso-sidebar{min-width:0;display:grid;gap:16px;}
+  .sidebar-card{
+    padding:clamp(18px,2.2vw,24px);
+    border:1px solid var(--borda);
+    border-radius:14px;
+    background:#fff;
+    box-shadow:0 10px 28px rgba(10,37,64,.07);
+  }
+  .sidebar-card__titulo{
+    display:flex;
+    align-items:center;
+    gap:9px;
+    margin-bottom:6px;
+    font-size:1.04rem;
+  }
+  .sidebar-card__titulo svg{
+    width:20px;height:20px;flex-shrink:0;
+    color:var(--verde-esc);
+    fill:none;stroke:currentColor;
+    stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;
+  }
+  .sidebar-card__desc{
+    margin:0 0 16px;
+    padding-bottom:14px;
+    border-bottom:1px solid var(--borda);
+    color:#6b7883;
+    font-size:.85rem;
+    line-height:1.45;
+  }
+  .ficha{display:grid;gap:10px;margin:0;padding:0;list-style:none;}
+  .ficha li{
+    display:flex;
+    justify-content:space-between;
+    gap:12px;
+    font-size:.86rem;
+  }
+  .ficha li span{color:#6b7883;}
+  .ficha li strong{color:var(--navy);text-align:right;}
+  .sidebar-card__cta{
+    margin-top:16px;
+    padding-top:16px;
+    border-top:1px solid var(--borda);
+  }
+  .btn-doc{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    width:100%;
+    min-height:50px;
+    padding:12px 14px;
+    margin-bottom:10px;
+    border:1px solid var(--borda);
+    border-radius:var(--raio-sm);
+    background:#f8fafc;
+    color:var(--navy);
+    font-family:inherit;
+    font-size:.92rem;
+    font-weight:600;
+    cursor:pointer;
+    text-align:left;
+    transition:background-color .22s,color .22s,border-color .22s,transform .22s,box-shadow .22s;
+  }
+  .btn-doc:last-of-type{margin-bottom:0;}
+  .btn-doc svg{
+    width:18px;height:18px;flex-shrink:0;
+    fill:none;stroke:currentColor;
+    stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;
+    opacity:.7;
+  }
+  .btn-doc__texto{flex:1;min-width:0;}
+  .btn-doc__tag{
+    flex-shrink:0;
+    padding:2px 7px;
+    border-radius:4px;
+    background:#e8edf3;
+    color:#5a6874;
+    font-family:var(--fonte-titulo);
+    font-size:.65rem;
+    font-weight:700;
+    letter-spacing:.06em;
+    transition:background-color .22s,color .22s;
+  }
+  .btn-doc:hover{
+    background:var(--navy);
+    border-color:var(--navy);
+    color:#fff;
+    transform:translateX(4px);
+    box-shadow:0 6px 18px rgba(10,37,64,.18);
+  }
+  .btn-doc:hover svg{opacity:1;}
+  .btn-doc:hover .btn-doc__tag{background:rgba(255,255,255,.16);color:#fff;}
+  .btn-doc[data-pendente]{
+    background:#fbfcfd;
+    border-style:dashed;
+    color:#8a959e;
+    cursor:not-allowed;
+  }
+  .btn-doc[data-pendente] svg{opacity:.45;}
+  .btn-doc[data-pendente]:hover{
+    background:#fbfcfd;
+    border-color:var(--borda);
+    color:#8a959e;
+    transform:none;
+    box-shadow:none;
+  }
+  .sidebar-card__nota{
+    margin:14px 0 0;
+    padding-top:12px;
+    border-top:1px solid var(--borda);
+    color:#8a959e;
+    font-size:.76rem;
+    line-height:1.45;
+  }
+
+  /* ══════ 9. RODAPÉ ══════ */
+  .curso-rodape{
+    margin-top:var(--espaco);
+    padding-top:16px;
+    border-top:1px solid var(--borda);
+    color:#8a959e;
+    font-size:.78rem;
+    text-align:center;
+  }
+
+  /* ══════ 10. ANIMAÇÃO LEVE ══════ */
+  .curso-pagina.anim [data-reveal]{
+    opacity:0;
+    transform:translateY(14px);
+    transition:opacity .5s ease,transform .5s ease;
+    transition-delay:calc(var(--i,0) * 70ms);
+  }
+  .curso-pagina.anim [data-reveal].visivel{opacity:1;transform:none;}
+  .curso-pagina.anim .curso-hero__conteudo > *{
+    animation:cursoFade .55s ease backwards;
+  }
+  .curso-pagina.anim .curso-hero__conteudo > *:nth-child(2){animation-delay:.06s;}
+  .curso-pagina.anim .curso-hero__conteudo > *:nth-child(3){animation-delay:.12s;}
+  .curso-pagina.anim .curso-hero__conteudo > *:nth-child(4){animation-delay:.18s;}
+  .curso-pagina.anim .curso-hero__conteudo > *:nth-child(5){animation-delay:.24s;}
+  @keyframes cursoFade{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:none;}}
+
+  /* ══════ 11. RESPONSIVO ══════ */
+  @media (min-width:981px){
+    .curso-sidebar{position:sticky;top:24px;}
+  }
+  @media (max-width:980px){
+    .curso-corpo{grid-template-columns:1fr;}
+    .curso-sidebar{order:2;}
+    .sidebar-card{box-shadow:0 6px 20px rgba(10,37,64,.06);}
+  }
+  @media (max-width:640px){
+    .curso-cta{flex-direction:column;align-items:stretch;text-align:center;}
+    .curso-cta__texto{flex:1 1 auto;}
+    .curso-cta__acao{width:100%;}
+    .btn-matricula{width:100%;}
+  }
+  @media (max-width:560px){
+    .curso-pagina{padding:14px;}
+    .curso-hero__figura img{aspect-ratio:4 / 3;object-position:center;}
+    .curso-hero__meta li{font-size:.79rem;padding:6px 11px;}
+    .etapa{grid-template-columns:1fr;gap:12px;}
+    .modulo__ch{margin-left:0;width:100%;}
+    .tabela{font-size:.85rem;}
+    .tabela th,
+    .tabela td{padding:8px 6px;}
+    .tabela th:not(:first-child),
+    .tabela td:not(:first-child){width:62px;}
+    .btn-doc{font-size:.9rem;}
+    .btn-matricula{min-height:50px;padding:15px 22px;font-size:.94rem;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .curso-pagina.anim [data-reveal]{opacity:1 !important;transform:none !important;transition:none !important;}
+    .curso-pagina.anim .curso-hero__conteudo > *{animation:none !important;}
+    .btn-doc,.beneficio,.modulo,.btn-matricula{transition:none !important;}
+    .btn-doc:hover,.beneficio:hover,.btn-matricula:hover{transform:none !important;}
+  }
+</style>
+
+<!-- ══════ BANNER ══════ -->
+<header class="curso-hero">
+  <figure class="curso-hero__figura">
+    <img src="https://unihorizontes.br/wp-content/uploads/a7ab43cd-62bf-473f-8184-8542e7af169c.jpg"
+         alt="Profissional analisando relatórios financeiros em escritório — curso Técnico em Finanças"
+         width="1536" height="864"
+         loading="eager" decoding="async" fetchpriority="high">
+  </figure>
+  <div class="curso-hero__conteudo">
+    <span class="curso-hero__badge">Curso Técnico</span>
+    <h1 class="curso-hero__titulo">Técnico em Finanças</h1>
+    <p class="curso-hero__subtitulo">Presencial &nbsp;•&nbsp; Carga horária total: 1.200 horas</p>
+    <p class="curso-hero__resumo">
+      Quem entende de números não fica só na planilha: aprende a ler o negócio,
+      antecipar o caixa e sustentar a decisão. Aqui a formação começa pela base
+      contábil e chega ao mercado de capitais — com certificado a cada etapa.
+    </p>
+    <ul class="curso-hero__meta">
+      <li>Presencial</li>
+      <li>1.200 horas</li>
+      <li>3 módulos</li>
+      <li>Certificação por etapa</li>
+    </ul>
+  </div>
+</header>
+
+<!-- ══════ CTA ══════ -->
+<section class="curso-cta" aria-label="Inscrição no curso">
+  <div class="curso-cta__texto">
+    <h2 class="curso-cta__titulo">Comece sua carreira em finanças</h2>
+    <p class="curso-cta__sub">
+      1.200 horas · 3 certificações · Presencial em Belo Horizonte.
+      Garanta sua vaga na próxima turma.
+    </p>
+  </div>
+  <div class="curso-cta__acao">
+    <a class="btn-matricula"
+       href="https://lp.unihorizontes.br/trilhas-de-futuro/"
+       target="_blank" rel="noopener noreferrer">
+      Quero me inscrever
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+    </a>
+    <p class="curso-cta__nota">Matrícula online e sem taxa de inscrição.</p>
+  </div>
+</section>
+
+<!-- ══════ CONTEÚDO + SIDEBAR ══════ -->
+<div class="curso-corpo">
+  <main class="curso-conteudo">
+
+    <!-- SOBRE -->
+    <section class="curso-bloco" data-reveal>
+      <h2>O que você aprende</h2>
+      <p>
+        Gerenciar, planejar e executar operações financeiras: rotinas
+        administrativas e contábeis, orçamentos, fluxo de caixa, contas a pagar
+        e a receber e apoio ao planejamento tributário.
+      </p>
+      <p>
+        São <strong>1.200 horas presenciais</strong> divididas em três módulos.
+        Você começa pela linguagem da área — economia, contabilidade e
+        estatística — e avança para análise de demonstrações, matemática
+        financeira e tributação. No módulo final, assume custos, orçamento,
+        planejamento, mercado de capitais e análise de crédito.
+      </p>
+      <p>
+        Ao final, você não é apenas alguém que preenche planilha. É o
+        profissional que explica de onde vem o resultado, enxerga o risco antes
+        dele acontecer e sustenta a decisão com número.
+      </p>
+    </section>
+
+    <!-- BENEFÍCIOS -->
+    <section class="curso-bloco" data-reveal>
+      <h2>Por que escolher esta formação</h2>
+      <div class="beneficios">
+        <div class="beneficio" data-reveal style="--i:0">
+          <span class="beneficio__icone" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 2 4 6v6c0 5 3.4 8.6 8 10 4.6-1.4 8-5 8-10V6Z"/><path d="m9 12 2 2 4-4"/></svg>
+          </span>
+          <h3>Um certificado a cada etapa</h3>
+          <p>Auxiliar Administrativo no módulo I, Auxiliar Financeiro no II e Técnico em Finanças no III.</p>
+        </div>
+        <div class="beneficio" data-reveal style="--i:1">
+          <span class="beneficio__icone" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20V8"/></svg>
+          </span>
+          <h3>Ferramenta na mão, não no slide</h3>
+          <p>HP-12C, funções financeiras do Excel, tabelas dinâmicas e dashboards usados na rotina da área.</p>
+        </div>
+        <div class="beneficio" data-reveal style="--i:2">
+          <span class="beneficio__icone" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V8l7-5 7 5v13"/><path d="M10 21v-5h4v5"/></svg>
+          </span>
+          <h3>Base legal e tributária aplicada</h3>
+          <p>Direito comercial e tributário, regimes de tributação e conformidade para decidir sem risco.</p>
+        </div>
+        <div class="beneficio" data-reveal style="--i:3">
+          <span class="beneficio__icone" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="m3 17 6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg>
+          </span>
+          <h3>Formação para decidir</h3>
+          <p>Análise de demonstrações, viabilidade de investimento e risco de crédito no centro do curso.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ETAPAS -->
+    <section class="curso-bloco" data-reveal>
+      <h2>Como o curso acontece</h2>
+      <div class="etapas">
+        <article class="etapa" data-reveal style="--i:0">
+          <span class="etapa__num" aria-hidden="true">1</span>
+          <div>
+            <h3>Dominar a linguagem do dinheiro</h3>
+            <p>
+              O primeiro módulo constrói o alicerce: como a economia funciona,
+              como se escritura uma contabilidade, como tratar dados com
+              estatística e como usar a informática a favor da análise. É o
+              vocabulário que você vai usar todos os dias.
+            </p>
+            <span class="etapa__saida">Saída: Auxiliar Administrativo</span>
+          </div>
+        </article>
+        <article class="etapa" data-reveal style="--i:1">
+          <span class="etapa__num" aria-hidden="true">2</span>
+          <div>
+            <h3>Ler o negócio pelos números</h3>
+            <p>
+              Aqui o curso vira análise: matemática financeira, demonstrações
+              contábeis, direito comercial e tributário, administração e
+              empreendedorismo. Você passa a interpretar o resultado, não apenas
+              registrar.
+            </p>
+            <span class="etapa__saida">Saída: Auxiliar Financeiro</span>
+          </div>
+        </article>
+        <article class="etapa" data-reveal style="--i:2">
+          <span class="etapa__num" aria-hidden="true">3</span>
+          <div>
+            <h3>Assumir a gestão financeira</h3>
+            <p>
+              O módulo final fecha a formação com custos, orçamento, gestão
+              tributária, planejamento financeiro, investimentos, mercado de
+              capitais e análise de risco e crédito — o repertório de quem
+              responde pelo resultado.
+            </p>
+            <span class="etapa__saida">Saída: Técnico em Finanças</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ATUAÇÃO -->
+    <section class="curso-bloco" data-reveal>
+      <h2>Onde você pode trabalhar</h2>
+      <ul class="atuacao">
+        <li>Departamentos financeiros, contábeis e de controladoria</li>
+        <li>Bancos</li>
+        <li>Cooperativas de crédito</li>
+        <li>Corretoras de investimentos</li>
+        <li>Escritórios de contabilidade</li>
+        <li>Consultorias</li>
+      </ul>
+    </section>
+
+    <!-- MATRIZ -->
+    <section class="curso-bloco" data-reveal>
+      <h2>Matriz curricular</h2>
+
+      <details class="modulo">
+        <summary>
+          <span class="modulo__badge">Módulo I</span>
+          <span class="modulo__hab">Auxiliar Administrativo</span>
+          <span class="modulo__ch">400 h relógio · 480 h/aula</span>
+        </summary>
+        <div class="modulo__corpo">
+          <div class="tabela-wrap">
+            <table class="tabela">
+              <thead>
+                <tr><th scope="col">Componente</th><th scope="col">CH relógio</th><th scope="col">CH aula</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Fundamentos de Economia</td><td>80</td><td>96</td></tr>
+                <tr><td>Contabilidade Geral</td><td>80</td><td>96</td></tr>
+                <tr><td>Português Instrumental</td><td>80</td><td>96</td></tr>
+                <tr><td>Estatística Aplicada</td><td>80</td><td>96</td></tr>
+                <tr><td>Informática Aplicada</td><td>80</td><td>96</td></tr>
+              </tbody>
+              <tfoot>
+                <tr><td>Carga horária total do módulo</td><td>400</td><td>480</td></tr>
+              </tfoot>
+            </table>
+          </div>
+        </div>
+      </details>
+
+      <details class="modulo">
+        <summary>
+          <span class="modulo__badge">Módulo II</span>
+          <span class="modulo__hab">Auxiliar Financeiro</span>
+          <span class="modulo__ch">400 h relógio · 480 h/aula</span>
+        </summary>
+        <div class="modulo__corpo">
+          <div class="tabela-wrap">
+            <table class="tabela">
+              <thead>
+                <tr><th scope="col">Componente</th><th scope="col">CH relógio</th><th scope="col">CH aula</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Matemática Financeira</td><td>80</td><td>96</td></tr>
+                <tr><td>Direito e Legislação Comercial</td><td>40</td><td>48</td></tr>
+                <tr><td>Fundamentos da Administração</td><td>80</td><td>96</td></tr>
+                <tr><td>Ética Profissional e Cidadania</td><td>40</td><td>48</td></tr>
+                <tr><td>Direito Tributário</td><td>40</td><td>48</td></tr>
+                <tr><td>Análise de Demonstrações Financeiras</td><td>80</td><td>96</td></tr>
+                <tr><td>Empreendedorismo</td><td>40</td><td>48</td></tr>
+              </tbody>
+              <tfoot>
+                <tr><td>Carga horária total do módulo</td><td>400</td><td>480</td></tr>
+              </tfoot>
+            </table>
+          </div>
+        </div>
+      </details>
+
+      <details class="modulo">
+        <summary>
+          <span class="modulo__badge">Módulo III</span>
+          <span class="modulo__hab">Técnico em Finanças</span>
+          <span class="modulo__ch">400 h relógio · 480 h/aula</span>
+        </summary>
+        <div class="modulo__corpo">
+          <div class="tabela-wrap">
+            <table class="tabela">
+              <thead>
+                <tr><th scope="col">Componente</th><th scope="col">CH relógio</th><th scope="col">CH aula</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Contabilidade de Custos</td><td>40</td><td>48</td></tr>
+                <tr><td>Gestão Orçamentária</td><td>80</td><td>96</td></tr>
+                <tr><td>Gestão Tributária</td><td>40</td><td>48</td></tr>
+                <tr><td>Planejamento Financeiro</td><td>80</td><td>96</td></tr>
+                <tr><td>Investimentos Financeiros</td><td>40</td><td>48</td></tr>
+                <tr><td>Mercado de Capitais</td><td>40</td><td>48</td></tr>
+                <tr><td>Análise de Risco e Crédito</td><td>80</td><td>96</td></tr>
+              </tbody>
+              <tfoot>
+                <tr><td>Carga horária total do módulo</td><td>400</td><td>480</td></tr>
+              </tfoot>
+            </table>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- HABILITAÇÕES -->
+    <section class="curso-bloco" data-reveal>
+      <h2>Habilitações por módulo</h2>
+      <div class="hab-grid">
+        <div class="hab-card">
+          <span class="hab-card__mod">Módulo I</span>
+          <h4>Auxiliar Administrativo</h4>
+          <p>400 h relógio · 480 h/aula</p>
+        </div>
+        <div class="hab-card">
+          <span class="hab-card__mod">Módulo II</span>
+          <h4>Auxiliar Financeiro</h4>
+          <p>400 h relógio · 480 h/aula</p>
+        </div>
+        <div class="hab-card">
+          <span class="hab-card__mod">Módulo III</span>
+          <h4>Técnico em Finanças</h4>
+          <p>400 h relógio · 480 h/aula</p>
+        </div>
+      </div>
+      <p class="curso-total">
+        Carga horária total do curso: <strong>1.200 horas relógio</strong> ·
+        <strong>1.440 horas-aula</strong>.
+      </p>
+    </section>
+
+  </main>
+
+  <!-- SIDEBAR -->
+  <aside class="curso-sidebar">
+    <div class="sidebar-card" data-reveal>
+      <h3 class="sidebar-card__titulo">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        Ficha do curso
+      </h3>
+      <ul class="ficha">
+        <li><span>Modalidade</span><strong>Presencial</strong></li>
+        <li><span>Carga horária</span><strong>1.200 h</strong></li>
+        <li><span>Módulos</span><strong>3</strong></li>
+        <li><span>Habilitação final</span><strong>Técnico em Finanças</strong></li>
+      </ul>
+      <div class="sidebar-card__cta">
+        <a class="btn-matricula btn-matricula--full"
+           href="https://lp.unihorizontes.br/trilhas-de-futuro/"
+           target="_blank" rel="noopener noreferrer">
+          Quero me inscrever
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="sidebar-card" data-reveal style="--i:1">
+      <h3 class="sidebar-card__titulo">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg>
+        Documentos
+      </h3>
+      <p class="sidebar-card__desc">Acesse os arquivos oficiais do curso.</p>
+
+      <a class="btn-doc"
+         href="https://unihorizontes.br/wp-content/uploads/MATRIZ-CURRICULAR-UNH-Financas.pdf"
+         target="_blank" rel="noopener noreferrer"
+         aria-label="Abrir Matriz Curricular em PDF">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10M15 10v10"/></svg>
+        <span class="btn-doc__texto">Matriz Curricular</span>
+        <span class="btn-doc__tag">PDF</span>
+      </a>
+
+      <a class="btn-doc"
+         href="https://unihorizontes.br/wp-content/uploads/Ementario_UniTEC_Financas.pdf"
+         target="_blank" rel="noopener noreferrer"
+         aria-label="Abrir Ementário em PDF">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v5h5"/><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/><path d="M8 12h8M8 16h6"/></svg>
+        <span class="btn-doc__texto">Ementário</span>
+        <span class="btn-doc__tag">PDF</span>
+      </a>
+
+      <span class="btn-doc" data-pendente="calendario" aria-disabled="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18"/></svg>
+        <span class="btn-doc__texto">Calendário</span>
+        <span class="btn-doc__tag">Em breve</span>
+      </span>
+
+      <span class="btn-doc" data-pendente="horario" aria-disabled="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+        <span class="btn-doc__texto">Horário de Aula</span>
+        <span class="btn-doc__tag">Em breve</span>
+      </span>
+
+      <p class="sidebar-card__nota">
+        Calendário e horário de aula serão liberados aqui assim que publicados.
+      </p>
+    </div>
+  </aside>
+</div>
+
+<p class="curso-rodape">
+  Rua Paracatu, nº 600, Barro Preto — Belo Horizonte/MG · CEP 30.180-090 · unihorizontes.br
+</p>
+
+<script>
+(function () {
+  'use strict';
+  var root = document.querySelector('.curso-pagina[data-curso]');
+  if (!root) return;
+
+  var reduzir = window.matchMedia &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var alvos = root.querySelectorAll('[data-reveal]');
+
+  if (reduzir || !('IntersectionObserver' in window)) {
+    Array.prototype.forEach.call(alvos, function (el) {
+      el.classList.add('visivel');
+    });
+  } else {
+    root.classList.add('anim');
+    var obs = new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('visivel');
+        obs.unobserve(e.target);
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    Array.prototype.forEach.call(alvos, function (el) { obs.observe(el); });
+  }
+
+  var pendentes = root.querySelectorAll('.btn-doc[data-pendente]');
+  Array.prototype.forEach.call(pendentes, function (el) {
+    el.addEventListener('click', function (ev) { ev.preventDefault(); });
+  });
+})();
+</script>
+</div>

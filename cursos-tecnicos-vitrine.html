@@ -1,0 +1,655 @@
+<!-- INÍCIO DO WIDGET UNH -->
+<div class="unh-wrapper" data-unh>
+<style>
+  .unh-wrapper{
+    --verde:#00532f; --verde-hover:#003d22; --escuro:#063c29;
+    --claro:#e7f7ed; --borda:#d8e6df; --texto:#17251e;
+    --texto-muted:#46534b; --bg:#f8fbf9; --neon:#00e676;
+    --gutter:clamp(16px,4vw,32px); --container:1240px;
+    /* === FONTES PADRONIZADAS DO SITE === */
+    --fonte-titulo:'Montserrat','Segoe UI',system-ui,Arial,sans-serif;
+    --fonte-texto:'Barlow','Segoe UI',system-ui,-apple-system,Arial,sans-serif;
+    font-family:var(--fonte-texto);
+    color:var(--texto); background:var(--bg); line-height:1.5;
+    -webkit-text-size-adjust:100%; overflow-x:hidden;
+  }
+  .unh-wrapper *,.unh-wrapper *::before,.unh-wrapper *::after{box-sizing:border-box;}
+  .unh-wrapper h1,.unh-wrapper h2,.unh-wrapper h3,.unh-wrapper h4,
+  .unh-wrapper p{margin:0;}
+  /* === BLINDAGEM CONTRA O KIT DE TIPOGRAFIA DO ELEMENTOR === */
+  .unh-wrapper h1,
+  .unh-wrapper h2,
+  .unh-wrapper h3,
+  .unh-wrapper h4{
+    font-family:var(--fonte-titulo);
+    color:inherit;
+    -webkit-text-fill-color:currentColor;
+  }
+  .unh-wrapper a{text-decoration:none;color:inherit;}
+  .unh-wrapper ul{margin:0;padding:0;list-style:none;}
+  .unh-wrapper [hidden]{display:none !important;}
+  .unh-wrapper :focus-visible{outline:3px solid var(--neon);outline-offset:3px;}
+  .unh-wrapper svg{width:18px;height:18px;display:block;flex-shrink:0;
+    fill:none;stroke:currentColor;stroke-width:1.7;
+    stroke-linecap:round;stroke-linejoin:round;}
+  .unh-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;
+    overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;}
+  .unh-container{width:100%;max-width:var(--container);margin-inline:auto;
+    padding-inline:var(--gutter);}
+  /* ---------- HERO ---------- */
+  .unh-hero{position:relative;display:flex;align-items:center;
+    min-height:clamp(420px,58vh,560px);
+    padding:clamp(48px,8vw,88px) var(--gutter);
+    background-image:url('https://unihorizontes.br/wp-content/uploads/c16548b2-09d8-457f-a517-6bde89bcedef.jpg');
+    background-size:cover;background-position:center right;background-repeat:no-repeat;}
+  .unh-hero::before{content:'';position:absolute;inset:0;
+    background:linear-gradient(90deg,rgba(0,61,34,.95) 0%,rgba(0,61,34,.78) 45%,rgba(0,61,34,0) 100%);}
+  .unh-hero__inner{position:relative;z-index:1;width:100%;
+    max-width:var(--container);margin-inline:auto;}
+  .unh-hero__content{max-width:min(580px,100%);color:#fff;}
+  /* === H1 DO HERO: cor branca forçada (vence o Elementor) === */
+  .unh-wrapper .unh-hero .unh-hero__content h1{
+    color:#fff;
+    -webkit-text-fill-color:#fff;
+    font-size:clamp(30px,5.5vw,56px);
+    line-height:1.1;
+    font-weight:800;
+    letter-spacing:-.02em;
+    margin-bottom:clamp(14px,2vw,20px);
+  }
+  .unh-hero__content p{font-size:clamp(15px,1.6vw,20px);line-height:1.55;
+    margin-bottom:clamp(24px,3vw,34px);color:rgba(255,255,255,.9);max-width:46ch;}
+  .unh-btn-hero{display:inline-flex;align-items:center;gap:10px;
+    background:var(--neon);color:var(--verde-hover);font-weight:800;
+    font-size:clamp(15px,1.4vw,16px);padding:16px 32px;border-radius:30px;
+    box-shadow:0 6px 20px rgba(0,230,118,.32);
+    transition:background-color .25s,transform .25s,box-shadow .25s;}
+  .unh-btn-hero:hover{background:#00ff84;transform:translateY(-2px);
+    box-shadow:0 10px 26px rgba(0,230,118,.42);}
+  .unh-btn-hero:active{transform:translateY(0);}
+  /* ---------- BUSCA E FILTROS ---------- */
+  .unh-filtros{position:relative;z-index:10;margin-top:-32px;
+    padding-inline:var(--gutter);}
+  .unh-filtros__card{display:grid;grid-template-columns:minmax(0,1fr) auto;
+    align-items:center;gap:16px;max-width:var(--container);
+    margin-inline:auto;padding:clamp(14px,2vw,20px);background:#fff;
+    border:1px solid var(--borda);border-radius:16px;
+    box-shadow:0 12px 30px rgba(6,60,41,.09);}
+  .unh-search{position:relative;min-width:0;}
+  .unh-search__icon{position:absolute;left:15px;top:50%;
+    transform:translateY(-50%);color:#6b7a72;pointer-events:none;}
+  .unh-search__icon svg{width:20px;height:20px;fill:currentColor;stroke:none;}
+  .unh-search input{width:100%;min-height:48px;padding:14px 18px 14px 46px;
+    font-size:16px;font-family:inherit;color:var(--texto);background:var(--bg);
+    border:1px solid var(--borda);border-radius:10px;outline:none;
+    transition:border-color .2s,background-color .2s,box-shadow .2s;}
+  .unh-search input::placeholder{color:#6b7a72;}
+  .unh-search input:focus{background:#fff;border-color:var(--verde);
+    box-shadow:0 0 0 4px rgba(0,83,47,.12);}
+  .unh-filtros__botoes{display:flex;flex-wrap:wrap;gap:10px;}
+  .unh-filtro-btn{appearance:none;background:var(--bg);border:1px solid var(--borda);
+    color:var(--texto);padding:10px 20px;border-radius:30px;font-family:inherit;
+    font-size:14px;font-weight:600;min-height:42px;cursor:pointer;
+    white-space:nowrap;transition:background-color .2s,color .2s,
+    border-color .2s,transform .2s;}
+  .unh-filtro-btn:hover{border-color:var(--verde);color:var(--verde);}
+  .unh-filtro-btn[aria-pressed="true"]{background:var(--verde);
+    border-color:var(--verde);color:#fff;}
+  .unh-filtro-btn:active{transform:scale(.97);}
+  /* ---------- CURSOS ---------- */
+  .unh-cursos{padding:clamp(32px,5vw,44px) var(--gutter) clamp(48px,7vw,72px);}
+  .unh-topo{display:flex;flex-wrap:wrap;align-items:baseline;
+    justify-content:space-between;gap:8px 16px;
+    margin-bottom:clamp(20px,3vw,30px);}
+  .unh-topo h2{font-size:clamp(26px,3.4vw,36px);line-height:1.15;
+    color:var(--escuro);font-weight:800;letter-spacing:-.02em;scroll-margin-top:24px;}
+  .unh-info{font-size:14px;font-weight:600;color:var(--texto-muted);}
+  .unh-grid{display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));
+    gap:clamp(16px,2vw,24px);}
+  .unh-card{display:flex;flex-direction:column;
+    padding:clamp(18px,2.2vw,24px);background:#fff;border:1px solid var(--borda);
+    border-radius:14px;overflow:hidden;box-shadow:0 3px 10px rgba(6,60,41,.05);
+    transition:transform .25s,box-shadow .25s,border-color .25s;}
+  .unh-card:hover{transform:translateY(-5px);
+    box-shadow:0 14px 28px rgba(6,60,41,.12);border-color:#bfdccd;}
+  /* ---------- IMAGEM DO CARD ---------- */
+  .unh-card__media{
+    margin:calc(clamp(18px,2.2vw,24px) * -1);
+    margin-bottom:16px;
+    overflow:hidden;
+    border-radius:14px 14px 0 0;
+    background:var(--claro);
+  }
+  .unh-card__media img{
+    display:block;
+    width:100%;
+    aspect-ratio:16 / 9;
+    object-fit:cover;
+    object-position:center;
+  }
+  .unh-card__topo{display:flex;align-items:flex-start;gap:12px;margin-bottom:16px;}
+  .unh-icone{display:grid;place-items:center;width:48px;height:48px;
+    flex-shrink:0;border-radius:12px;background:var(--claro);color:var(--verde);}
+  .unh-icone svg{width:26px;height:26px;}
+  .unh-card h3{font-size:clamp(16px,1.3vw,18px);line-height:1.28;
+    font-weight:700;color:#14231b;overflow-wrap:break-word;}
+  .unh-descricao{flex:1;font-size:14px;line-height:1.6;
+    color:var(--texto-muted);margin-bottom:18px;
+    display:-webkit-box;display:box;-webkit-box-orient:vertical;box-orient:vertical;
+    -webkit-line-clamp:3;line-clamp:3;overflow:hidden;}
+  .unh-meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px;}
+  .unh-tag{display:inline-flex;align-items:center;gap:6px;max-width:100%;
+    padding:6px 9px;border-radius:6px;background:#eff4f0;color:#33483a;
+    font-size:12px;line-height:1.3;overflow-wrap:anywhere;}
+  .unh-tag svg{width:14px;height:14px;color:var(--verde);
+    align-self:flex-start;margin-top:1px;}
+  .unh-btn{display:flex;align-items:center;justify-content:center;gap:8px;
+    margin-top:auto;min-height:44px;padding:10px 16px;
+    border:1px solid var(--verde);border-radius:10px;background:#f5fcf7;
+    color:var(--verde);font-size:14px;font-weight:700;
+    transition:background-color .2s,color .2s;}
+  .unh-btn svg{transition:transform .2s;}
+  .unh-btn:hover{background:var(--verde);color:#fff;}
+  .unh-btn:hover svg{transform:translateX(3px);}
+  .unh-vazio{grid-column:1/-1;padding:clamp(28px,5vw,48px) 16px;
+    text-align:center;font-size:17px;color:var(--texto-muted);}
+  /* ---------- DIFERENCIAIS ---------- */
+  .unh-diferenciais{padding:clamp(40px,6vw,64px) var(--gutter);}
+  .unh-dif__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:clamp(22px,3vw,30px);width:100%;max-width:var(--container);
+    margin-inline:auto;align-items:start;}
+  .unh-dif__titulo{grid-column:1/-1;font-size:clamp(22px,3vw,32px);
+    line-height:1.2;font-weight:800;color:var(--escuro);letter-spacing:-.01em;}
+  .unh-dif__item svg{width:32px;height:32px;color:var(--verde);
+    margin-bottom:12px;stroke-width:1.5;}
+  .unh-dif__item h4{font-size:16px;font-weight:700;margin-bottom:6px;}
+  .unh-dif__item p{font-size:13px;line-height:1.5;color:var(--texto-muted);}
+  /* ---------- PASSOS ---------- */
+  .unh-passos{padding:clamp(40px,6vw,64px) var(--gutter);background:#fff;}
+  .unh-passos__topo{text-align:center;margin-bottom:clamp(26px,4vw,40px);}
+  .unh-passos__topo h2{font-size:clamp(26px,3.4vw,36px);font-weight:800;
+    color:var(--escuro);margin-bottom:8px;}
+  .unh-passos__topo p{font-size:16px;color:var(--texto-muted);}
+  .unh-passos__grid{display:grid;grid-template-columns:1fr;gap:14px;
+    width:100%;max-width:1100px;margin-inline:auto;}
+  .unh-passo{display:flex;gap:14px;padding:clamp(18px,2.2vw,24px);
+    background:var(--bg);border:1px solid var(--borda);border-radius:12px;}
+  .unh-passo__num{display:grid;place-items:center;width:32px;height:32px;
+    flex-shrink:0;border-radius:50%;background:var(--verde);color:#fff;
+    font-size:15px;font-weight:700;}
+  .unh-passo__conteudo h4{font-size:16px;font-weight:700;margin-bottom:6px;}
+  .unh-passo__conteudo p{font-size:13px;line-height:1.5;color:var(--texto-muted);}
+  .unh-passo__seta{display:none;align-items:center;color:var(--verde);opacity:.45;}
+  .unh-passo__seta svg{width:22px;height:22px;stroke-width:2.4;}
+  /* ---------- ANIMAÇÃO (só quando o JS ativa a classe) ---------- */
+  .unh-wrapper.unh-anim [data-reveal]{
+    opacity:0;transform:translateY(16px);
+    transition:opacity .5s ease,transform .5s ease;}
+  .unh-wrapper.unh-anim [data-reveal].unh-visible{
+    opacity:1;transform:translateY(0);}
+  .unh-wrapper.unh-anim .unh-card{
+    animation:unhCardIn .45s ease backwards;
+    animation-delay:calc(var(--d,0) * 45ms);}
+  .unh-wrapper.unh-anim .unh-hero__content > *{
+    animation:unhFadeUp .6s ease backwards;}
+  .unh-wrapper.unh-anim .unh-hero__content > *:nth-child(2){animation-delay:.1s;}
+  .unh-wrapper.unh-anim .unh-hero__content > *:nth-child(3){animation-delay:.2s;}
+  @keyframes unhCardIn{from{opacity:0;transform:translateY(14px);}
+    to{opacity:1;transform:translateY(0);}}
+  @keyframes unhFadeUp{from{opacity:0;transform:translateY(18px);}
+    to{opacity:1;transform:translateY(0);}}
+  /* ---------- BREAKPOINTS ---------- */
+  @media (max-width:900px){
+    .unh-filtros__card{grid-template-columns:1fr;}
+    .unh-filtros__botoes{flex-wrap:nowrap;overflow-x:auto;
+      scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:4px;}
+    .unh-filtros__botoes::-webkit-scrollbar{display:none;}
+  }
+  @media (max-width:768px){
+    .unh-hero{min-height:0;background-position:center;text-align:center;}
+    .unh-hero::before{background:linear-gradient(180deg,
+      rgba(0,61,34,.88) 0%,rgba(0,61,34,.95) 100%);}
+    .unh-hero__content{margin-inline:auto;}
+    .unh-hero__content p{margin-inline:auto;}
+    .unh-btn-hero{width:100%;justify-content:center;}
+    .unh-topo{flex-direction:column;align-items:flex-start;gap:4px;}
+  }
+  @media (max-width:560px){
+    .unh-filtros{margin-top:-20px;}
+    .unh-dif__grid{grid-template-columns:1fr;text-align:center;}
+    .unh-dif__item{display:flex;flex-direction:column;align-items:center;}
+    .unh-dif__titulo{text-align:center;}
+  }
+  /* ---------- GRID 2 COLUNAS NO MOBILE ---------- */
+  @media (max-width:640px){
+    .unh-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
+    .unh-card{padding:12px;border-radius:12px;}
+    .unh-card__topo{gap:8px;margin-bottom:10px;}
+    .unh-icone{width:34px;height:34px;border-radius:9px;}
+    .unh-icone svg{width:18px;height:18px;}
+    .unh-card h3{font-size:13px;line-height:1.3;}
+    .unh-descricao{font-size:11.5px;line-height:1.45;margin-bottom:12px;
+      display:-webkit-box;display:box;-webkit-box-orient:vertical;box-orient:vertical;
+      -webkit-line-clamp:2;line-clamp:2;
+      overflow:hidden;}
+    .unh-meta{gap:4px;margin-bottom:12px;}
+    .unh-tag{font-size:10px;padding:4px 6px;gap:4px;}
+    .unh-tag svg{width:11px;height:11px;}
+    .unh-btn{min-height:38px;padding:8px 10px;font-size:12px;border-radius:8px;}
+    .unh-btn svg{width:14px;height:14px;}
+    .unh-card__media{margin:calc(12px * -1);margin-bottom:12px;}
+    .unh-card__media img{aspect-ratio:16 / 9;}
+    .unh-meta li:nth-child(2){display:none;}
+  }
+  @media (max-width:379px){
+    .unh-grid{grid-template-columns:1fr;}
+  }
+  @media (min-width:1024px){
+    .unh-dif__grid{grid-template-columns:1.15fr repeat(4,minmax(0,1fr));}
+    .unh-dif__titulo{grid-column:auto;}
+    .unh-passos__grid{grid-template-columns:1fr auto 1fr auto 1fr;
+      gap:20px;}
+    .unh-passo__seta{display:flex;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .unh-wrapper.unh-anim [data-reveal]{opacity:1 !important;
+      transform:none !important;transition:none !important;}
+    .unh-wrapper.unh-anim .unh-card,
+    .unh-wrapper.unh-anim .unh-hero__content > *{animation:none !important;}
+    .unh-card,.unh-btn,.unh-btn-hero,.unh-filtro-btn,.unh-btn svg{
+      transition:none !important;}
+    .unh-card:hover,.unh-btn-hero:hover{transform:none !important;}
+  }
+</style>
+<!-- 1. HERO -->
+<section class="unh-hero">
+  <div class="unh-hero__inner">
+    <div class="unh-hero__content">
+      <h1>Cursos Técnicos para impulsionar seu futuro</h1>
+      <p>Formação de qualidade, com foco na prática e na sua inserção no mercado de trabalho.</p>
+      <a href="#unh-cursos-titulo" class="unh-btn-hero" data-scroll-to="#unh-cursos-titulo">
+        Conheça nossos cursos
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+<!-- 2. BUSCA E FILTROS -->
+<section class="unh-filtros" aria-label="Busca e filtros de cursos">
+  <div class="unh-filtros__card">
+    <div class="unh-search">
+      <label class="unh-sr" for="unh-busca">Buscar curso pelo nome</label>
+      <span class="unh-search__icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+      </span>
+      <input id="unh-busca" type="search" placeholder="Busque pelo nome do curso..." autocomplete="off">
+    </div>
+    <div class="unh-filtros__botoes" data-filtros role="group" aria-label="Filtrar cursos por área">
+      <button type="button" class="unh-filtro-btn" data-filter="todos" aria-pressed="true">Todos</button>
+      <button type="button" class="unh-filtro-btn" data-filter="saude" aria-pressed="false">Saúde</button>
+      <button type="button" class="unh-filtro-btn" data-filter="tecnologia" aria-pressed="false">Tecnologia</button>
+      <button type="button" class="unh-filtro-btn" data-filter="gestao" aria-pressed="false">Gestão</button>
+      <button type="button" class="unh-filtro-btn" data-filter="juridico" aria-pressed="false">Jurídico</button>
+    </div>
+  </div>
+</section>
+<!-- 3. CURSOS -->
+<section class="unh-cursos" aria-labelledby="unh-cursos-titulo">
+  <div class="unh-container">
+    <div class="unh-topo">
+      <h2 id="unh-cursos-titulo">Nossos cursos</h2>
+      <p class="unh-info" data-info role="status" aria-live="polite"></p>
+    </div>
+    <div class="unh-grid" data-lista></div>
+    <p class="unh-vazio" data-vazio hidden>Nenhum curso encontrado para a sua busca.</p>
+    <noscript>Ative o JavaScript para visualizar os cursos.</noscript>
+  </div>
+</section>
+<!-- 4. DIFERENCIAIS -->
+<section class="unh-diferenciais" aria-labelledby="unh-dif-titulo">
+  <div class="unh-dif__grid">
+    <h2 class="unh-dif__titulo" id="unh-dif-titulo" data-reveal>Por que escolher a Unihorizontes?</h2>
+    <div class="unh-dif__item" data-reveal>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      <h4>Professores experientes</h4>
+      <p>Corpo docente qualificado e com vivência no mercado.</p>
+    </div>
+    <div class="unh-dif__item" data-reveal>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2v7.31"/><path d="M14 9.3V1.99"/><path d="M8.5 2h7"/><path d="M14 9.3a6.5 6.5 0 1 1-4 0"/><path d="M5.52 16h12.96"/></svg>
+      <h4>Aulas práticas</h4>
+      <p>Aprendizado focado na realidade da profissão.</p>
+    </div>
+    <div class="unh-dif__item" data-reveal>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 16v1a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h2m5.66 0H14a2 2 0 0 1 2 2v3.34"/><path d="M14 14l7-7-3-3-7 7v3h3z"/><path d="M2 19l3 3"/><path d="M22 2l-3 3"/></svg>
+      <h4>Conexão com o mercado</h4>
+      <p>Parcerias e oportunidades de empregabilidade.</p>
+    </div>
+    <div class="unh-dif__item" data-reveal>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18"/><path d="M3 10h18"/><path d="M5 6l7-3 7 3"/><path d="M4 10v11"/><path d="M20 10v11"/><path d="M8 14v3"/><path d="M12 14v3"/><path d="M16 14v3"/></svg>
+      <h4>Infraestrutura de qualidade</h4>
+      <p>Ambientes modernos e equipados para a sua formação.</p>
+    </div>
+  </div>
+</section>
+<!-- 5. COMO SE INSCREVER -->
+<section class="unh-passos" aria-labelledby="unh-passos-titulo">
+  <div class="unh-container">
+    <div class="unh-passos__topo" data-reveal>
+      <h2 id="unh-passos-titulo">Como se inscrever?</h2>
+      <p>É simples, rápido e 100% online.</p>
+    </div>
+    <div class="unh-passos__grid">
+      <div class="unh-passo" data-reveal>
+        <div class="unh-passo__num" aria-hidden="true">1</div>
+        <div class="unh-passo__conteudo">
+          <h4>Escolha o curso</h4>
+          <p>Conheça as opções e selecione o curso ideal <strong>para você.</strong></p>
+        </div>
+      </div>
+      <div class="unh-passo__seta" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+      </div>
+      <div class="unh-passo" data-reveal>
+        <div class="unh-passo__num" aria-hidden="true">2</div>
+        <div class="unh-passo__conteudo">
+          <h4>Faça sua inscrição</h4>
+          <p>Preencha seus dados no formulário online.</p>
+        </div>
+      </div>
+      <div class="unh-passo__seta" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+      </div>
+      <div class="unh-passo" data-reveal>
+        <div class="unh-passo__num" aria-hidden="true">3</div>
+        <div class="unh-passo__conteudo">
+          <h4>Comece a estudar</h4>
+          <p>Após a confirmação, é só se preparar para as aulas.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!--
+  ══════════════════════════════════════════════════════════════════
+  DADOS DOS CURSOS — edite somente este bloco para incluir/alterar.
+  O campo "url" é a página do curso no site. Duas formas de preencher:
+  1) URL completa (recomendado, é o que já está no curso de Farmácia):
+     "url": "https://unihorizontes.br/curso-tecnico-em-farmacia/"
+  2) Deixar vazio ("url": "") — o JS monta a rota pelo padrão do site:
+     https://unihorizontes.br/curso-<slug>/
+     Ex.: slug "tecnico-em-financas" -> /curso-tecnico-em-financas/
+  O campo "image" (OPCIONAL) é a imagem exibida no topo do card.
+  Aceita URL absoluta (http:// ou https://). Deixe "" (vazio) quando o
+  curso ainda não tiver imagem — nesse caso nada é renderizado.
+  Para um curso novo: copie um bloco inteiro, troque id, nome, slug,
+  categoria, descricao, modalidade, turno, duracao, icone, image e a url.
+  Ícones disponíveis: saude | codigo | maleta | computador
+  ══════════════════════════════════════════════════════════════════
+-->
+<script type="application/json" data-dados>
+[
+  {
+    "id": 1,
+    "nome": "Técnico em Farmácia",
+    "slug": "tecnico-em-farmacia",
+    "url": "https://unihorizontes.br/curso-tecnico-em-farmacia/",
+    "categoria": "saude",
+    "descricao": "Formação de nível médio para atuar no suporte às atividades farmacêuticas: manuseio, controle de estoque, dispensação e auxílio no preparo de medicamentos, cosméticos e correlatos.",
+    "modalidade": "Presencial",
+    "turno": "Manhã, Tarde e Noite",
+    "duracao": "18 meses",
+    "icone": "saude",
+    "image": "https://unihorizontes.br/wp-content/uploads/a8c02224-1a3b-4235-a364-369015bd7f9c.jpg"
+  },
+  {
+    "id": 2,
+    "nome": "Técnico em Desenvolvimento de Sistemas",
+    "slug": "tecnico-em-desenvolvimento-de-sistemas",
+    "url": "",
+    "categoria": "tecnologia",
+    "descricao": "Projetar, codificar, testar e manter softwares, aplicativos e sistemas para web, desktop e mobile. A formação desenvolve raciocínio lógico, modelagem de bancos de dados, algoritmos e linguagens modernas.",
+    "modalidade": "Presencial",
+    "turno": "Manhã, Tarde e Noite",
+    "duracao": "18 meses",
+    "icone": "codigo",
+    "image": "https://unihorizontes.br/wp-content/uploads/2026-12-02T16-28-09-659Z_Original_user_intent_Tool_generated_image_directi.png"
+  },
+  {
+    "id": 3,
+    "nome": "Técnico em Finanças",
+    "slug": "tecnico-em-financas",
+    "url": "",
+    "categoria": "gestao",
+    "descricao": "Gerenciar, planejar e executar operações financeiras: rotinas administrativas e contábeis, orçamentos, fluxo de caixa, contas a pagar e a receber e apoio ao planejamento tributário.",
+    "modalidade": "Presencial",
+    "turno": "Manhã, Tarde e Noite",
+    "duracao": "18 meses",
+    "icone": "maleta",
+    "image": "https://unihorizontes.br/wp-content/uploads/a7ab43cd-62bf-473f-8184-8542e7af169c.jpg"
+  },
+  {
+    "id": 4,
+    "nome": "Técnico em Serviços Jurídicos",
+    "slug": "tecnico-em-servicos-juridicos",
+    "url": "",
+    "categoria": "juridico",
+    "descricao": "Prestar suporte administrativo e documental na área do direito: elaborar, organizar e arquivar documentos e petições simples, acompanhar prazos e processos.",
+    "modalidade": "Presencial",
+    "turno": "Manhã, Tarde e Noite",
+    "duracao": "18 meses",
+    "icone": "maleta",
+    "image": "https://unihorizontes.br/wp-content/uploads/611a9932-92b8-4d02-9cb9-c000f7b6e309.jpg"
+  },
+  {
+    "id": 5,
+    "nome": "Técnico em Vigilância em Saúde",
+    "slug": "tecnico-em-vigilancia-em-saude",
+    "url": "",
+    "categoria": "saude",
+    "descricao": "Atuar no planejamento, na promoção, na prevenção e no controle de riscos e agravos à saúde. Coletar e analisar dados epidemiológicos e fiscalizar condições sanitárias.",
+    "modalidade": "Presencial",
+    "turno": "Manhã, Tarde e Noite",
+    "duracao": "18 meses",
+    "icone": "saude",
+    "image": "https://unihorizontes.br/wp-content/uploads/2e7339b5-5304-42e3-b70d-de04dc3a9bae.jpg"
+  }
+]
+</script>
+<script>
+(function () {
+  'use strict';
+  /* Prefixo usado quando o curso ainda não tem "url" preenchida.
+     slug "tecnico-em-financas" -> https://unihorizontes.br/curso-tecnico-em-financas/ */
+  var BASE_URL = 'https://unihorizontes.br/curso-';
+  var paths = {
+    computador:'<rect x="3" y="3" width="18" height="13" rx="2"/><path d="M12 16v4M7 21h10"/>',
+    maleta:'<rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V4h8v3M3 12h18M10 12v2h4v-2"/>',
+    saude:'<path d="M20.8 8.6c0 5-8.8 10.4-8.8 10.4S3.2 13.6 3.2 8.6a4.6 4.6 0 0 1 8.8-2 4.6 4.6 0 0 1 8.8 2Z"/><path d="M5 11h4l2-4 2 7 2-3h4"/>',
+    codigo:'<path d="m8 6-6 6 6 6m8-12 6 6-6 6m-2-15-4 18"/>',
+    local:'<path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>',
+    lua:'<path d="M21 13A9 9 0 0 1 11 3 9 9 0 1 0 21 13Z"/>',
+    calendario:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/>',
+    seta:'<path d="M4 12h15m-6-6 6 6-6 6"/>'
+  };
+  var cache = {};
+  function icone(chave) {
+    if (!cache[chave]) {
+      cache[chave] = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
+        (paths[chave] || paths.computador) + '</svg>';
+    }
+    return cache[chave];
+  }
+  function normalizar(txt) {
+    return String(txt || '').toLowerCase()
+      .normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  }
+  function escapar(txt) {
+    return String(txt == null ? '' : txt).replace(/[&<>"']/g, function (c) {
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+  /* Resolve o destino do card: usa o "url" do JSON quando existir;
+     caso contrário monta a rota pelo slug. */
+  function rotaDoCurso(curso) {
+    var url = String(curso.url || '').trim();
+    if (url) return url;
+    return BASE_URL + encodeURIComponent(curso.slug) + '/';
+  }
+  /* Valida a imagem do curso: só aceita URL absoluta http(s).
+     Retorna '' quando vazia/ausente/inválida — nada é renderizado. */
+  function imagemDoCurso(curso) {
+    var url = String(curso.image || '').trim();
+    if (!url) return '';
+    if (!/^https?:\/\//i.test(url)) return '';
+    return url;
+  }
+  function iniciar(root) {
+    if (root.getAttribute('data-unh-init') === '1') return;
+    root.setAttribute('data-unh-init', '1');
+    var reduzir = window.matchMedia &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    /* --- ANIMAÇÃO SIMPLES: só liga se o JS rodou --- */
+    if (!reduzir) root.classList.add('unh-anim');
+    var reveal = root.querySelectorAll('[data-reveal]');
+    function mostrar(el) { el.classList.add('unh-visible'); }
+    if (reduzir || !('IntersectionObserver' in window)) {
+      Array.prototype.forEach.call(reveal, mostrar);
+    } else {
+      var obs = new IntersectionObserver(function (entradas) {
+        for (var i = 0; i < entradas.length; i++) {
+          if (entradas[i].isIntersecting) {
+            mostrar(entradas[i].target);
+            obs.unobserve(entradas[i].target);
+          }
+        }
+      }, { threshold: 0.12, rootMargin: '0px 0px -5% 0px' });
+      Array.prototype.forEach.call(reveal, function (el) { obs.observe(el); });
+    }
+    /* --- Scroll suave do CTA --- */
+    var cta = root.querySelector('[data-scroll-to]');
+    if (cta) {
+      cta.addEventListener('click', function (ev) {
+        var alvo = root.querySelector(cta.getAttribute('data-scroll-to'));
+        if (!alvo) return;
+        ev.preventDefault();
+        alvo.scrollIntoView({
+          behavior: reduzir ? 'auto' : 'smooth',
+          block: 'start'
+        });
+        var busca = root.querySelector('#unh-busca');
+        if (busca) {
+          window.setTimeout(function () {
+            busca.focus({ preventScroll: true });
+          }, reduzir ? 0 : 450);
+        }
+      });
+    }
+    /* --- Lista de cursos --- */
+    var dadosEl = root.querySelector('[data-dados]');
+    if (!dadosEl) return;
+    var grid = root.querySelector('[data-lista]');
+    var input = root.querySelector('#unh-busca');
+    var filtros = root.querySelector('[data-filtros]');
+    var vazio = root.querySelector('[data-vazio]');
+    var info = root.querySelector('[data-info]');
+    var cursos = JSON.parse(dadosEl.textContent).map(function (c) {
+      c._busca = normalizar(c.nome + ' ' + c.categoria);
+      return c;
+    });
+    function renderizar(lista) {
+      grid.innerHTML = '';
+      vazio.hidden = lista.length !== 0;
+      info.textContent = lista.length
+        ? lista.length + (lista.length === 1 ? ' curso encontrado' : ' cursos encontrados')
+        : '';
+      if (!lista.length) return;
+      var frag = document.createDocumentFragment();
+      lista.forEach(function (curso, i) {
+        var art = document.createElement('article');
+        art.className = 'unh-card';
+        art.style.setProperty('--d', Math.min(i, 7));
+        var img = imagemDoCurso(curso);
+        var blocoImagem = img
+          ? '<div class="unh-card__media">' +
+              '<img src="' + escapar(img) + '" alt="' + escapar(curso.nome) + ' — curso técnico" ' +
+                   'loading="lazy" decoding="async" width="600" height="338">' +
+            '</div>'
+          : '';
+        art.innerHTML =
+          blocoImagem +
+          '<div class="unh-card__topo">' +
+            '<span class="unh-icone" aria-hidden="true">' + icone(curso.icone) + '</span>' +
+            '<h3>' + escapar(curso.nome) + '</h3>' +
+          '</div>' +
+          '<p class="unh-descricao">' + escapar(curso.descricao) + '</p>' +
+          '<ul class="unh-meta">' +
+            '<li class="unh-tag">' + icone('local') + '<span>' + escapar(curso.modalidade) + '</span></li>' +
+            '<li class="unh-tag">' + icone('lua') + '<span>' + escapar(curso.turno) + '</span></li>' +
+            '<li class="unh-tag">' + icone('calendario') + '<span>' + escapar(curso.duracao) + '</span></li>' +
+          '</ul>' +
+          '<a class="unh-btn" href="' + escapar(rotaDoCurso(curso)) + '" ' +
+             'aria-label="Saiba mais sobre ' + escapar(curso.nome) + '">' +
+            'Saiba mais ' + icone('seta') +
+          '</a>';
+        frag.appendChild(art);
+      });
+      grid.appendChild(frag);
+    }
+    var categoria = 'todos';
+    var termo = '';
+    
+    function filtrar() {
+      renderizar(cursos.filter(function (c) {
+        var okCat = categoria === 'todos' || c.categoria === categoria;
+        var okTxt = !termo || c._busca.indexOf(termo) !== -1;
+        return okCat && okTxt;
+      }));
+    }
+    var frame = 0;
+    input.addEventListener('input', function () {
+      if (frame) return;
+      frame = window.requestAnimationFrame(function () {
+        frame = 0;
+        termo = normalizar(input.value.trim());
+        filtrar();
+      });
+    });
+    input.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape' && input.value) {
+        input.value = '';
+        termo = '';
+        filtrar();
+      }
+    });
+    filtros.addEventListener('click', function (ev) {
+      var btn = ev.target.closest('.unh-filtro-btn');
+      if (!btn) return;
+      Array.prototype.forEach.call(
+        filtros.querySelectorAll('.unh-filtro-btn'),
+        function (b) {
+          var ativo = b === btn;
+          b.classList.toggle('is-ativo', ativo);
+          b.setAttribute('aria-pressed', ativo ? 'true' : 'false');
+        }
+      );
+      categoria = btn.getAttribute('data-filter');
+      filtrar();
+    });
+    renderizar(cursos);
+  }
+  function boot() {
+    var roots = document.querySelectorAll('.unh-wrapper[data-unh]');
+    Array.prototype.forEach.call(roots, iniciar);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot);
+  } else {
+    boot();
+  }
+  /* rede de segurança para builders que injetam o widget depois */
+  window.addEventListener('load', boot);
+})();
+</script>
+</div>
+<!-- FIM DO WIDGET UNH -->
