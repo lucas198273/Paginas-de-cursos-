@@ -5,6 +5,8 @@
     --verde:#063c29; --verde-hover:#042a1c; --escuro:#063c29;
     --claro:#e7f7ed; --borda:#d8e6df; --texto:#111111;
     --texto-muted:#46534b; --bg:#f8fbf9; --neon:#00e676;
+    /* deslocamento da logo para a esquerda (compensa o padding transparente do PNG) */
+    --logo-puxa:48px;
     --gutter:clamp(16px,4vw,32px); --container:1240px;
     --fonte-titulo:'Montserrat','Segoe UI',system-ui,Arial,sans-serif;
     --fonte-texto:'Poppins','Montserrat','Segoe UI',system-ui,Arial,sans-serif;
@@ -46,8 +48,10 @@
     max-width:var(--container);margin-inline:auto;}
   .unh-hero__content{display:flex;flex-direction:column;align-items:flex-start;
     max-width:min(580px,100%);color:#fff;-webkit-text-fill-color:#fff;}
-  .unh-logo{display:block;width:100%;max-width:180px;height:auto;
-    margin:0 0 24px 0;margin-right:auto;}
+  /* LOGO: 100% maior (432px) + puxada para a esquerda */
+  .unh-logo{display:block;width:100%;height:auto;
+    max-width:calc(432px + var(--logo-puxa));
+    margin:0 0 24px calc(var(--logo-puxa) * -1);}
   .unh-wrapper .unh-hero .unh-hero__content h1{
     color:#fff;
     -webkit-text-fill-color:#fff;
@@ -158,15 +162,20 @@
     font-size:12px;line-height:1.3;overflow-wrap:anywhere;}
   .unh-tag svg{width:14px;height:14px;color:var(--verde);
     align-self:flex-start;margin-top:1px;}
+  /* BOTÃO DOS CARDS: branco no estado inicial, verde escuro no hover */
   .unh-btn{display:flex;align-items:center;justify-content:center;gap:8px;
     margin-top:auto;min-height:44px;padding:10px 16px;
-    border:1px solid var(--verde);border-radius:10px;background:var(--verde);
-    color:#fff;-webkit-text-fill-color:#fff;
+    border:2px solid var(--verde);border-radius:10px;background:#fff;
+    color:var(--verde);-webkit-text-fill-color:var(--verde);
     font-size:14px;font-weight:700;
-    transition:background-color .2s,color .2s,-webkit-text-fill-color .2s;}
+    transition:background-color .2s,color .2s,border-color .2s,
+    -webkit-text-fill-color .2s;}
   .unh-btn svg{transition:transform .2s;}
-  .unh-btn:hover{background:var(--verde-hover);color:#fff;-webkit-text-fill-color:#fff;}
+  .unh-btn:hover{background:var(--verde);border-color:var(--verde);
+    color:#fff;-webkit-text-fill-color:#fff;}
   .unh-btn:hover svg{transform:translateX(3px);}
+  .unh-btn:active{background:var(--verde-hover);border-color:var(--verde-hover);
+    color:#fff;-webkit-text-fill-color:#fff;}
   .unh-vazio{grid-column:1/-1;padding:clamp(28px,5vw,48px) 16px;
     text-align:center;font-size:17px;color:var(--texto-muted);
     -webkit-text-fill-color:var(--texto-muted);}
@@ -235,7 +244,9 @@
     .unh-hero__content{margin-inline:auto;align-items:center;text-align:center;}
     .unh-hero__content p{margin-inline:auto;}
     .unh-btn-hero{width:100%;justify-content:center;}
-    .unh-logo{max-width:140px;margin:0 auto 18px;}
+    /* LOGO NO MOBILE: mesma compensação */
+    .unh-logo{max-width:calc(336px + var(--logo-puxa));
+      margin:0 0 18px calc(var(--logo-puxa) * -1);}
     .unh-topo{flex-direction:column;align-items:flex-start;gap:4px;}
   }
   @media (max-width:640px){
@@ -250,8 +261,10 @@
       -webkit-line-clamp:2;line-clamp:2;}
     .unh-meta{gap:6px;margin-bottom:14px;}
     .unh-btn{min-height:42px;padding:10px 14px;font-size:13px;border-radius:8px;
-      background:var(--verde);color:#fff;-webkit-text-fill-color:#fff;}
-    .unh-btn:hover{background:var(--verde-hover);color:#fff;-webkit-text-fill-color:#fff;}
+      background:#fff;border-color:var(--verde);
+      color:var(--verde);-webkit-text-fill-color:var(--verde);}
+    .unh-btn:hover,.unh-btn:active{background:var(--verde);
+      border-color:var(--verde);color:#fff;-webkit-text-fill-color:#fff;}
   }
   @media (max-width:560px){
     .unh-filtros{margin-top:-20px;}
