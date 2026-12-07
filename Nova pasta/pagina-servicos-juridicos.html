@@ -102,8 +102,7 @@
     display:block;
     width:100%;
     height:auto;
-    aspect-ratio:16 / 9;
-    object-fit:cover;
+    object-fit:contain;
     object-position:center;
   }
   .curso-hero__conteudo{padding:clamp(20px,3.2vw,36px);}
@@ -567,7 +566,6 @@
   }
   @media (max-width:560px){
     .curso-pagina{padding:14px;}
-    .curso-hero__figura img{aspect-ratio:4 / 3;object-position:center;}
     .curso-hero__meta li{font-size:.79rem;padding:6px 11px;}
     .etapa{grid-template-columns:1fr;gap:12px;}
     .modulo__ch{margin-left:0;width:100%;}
